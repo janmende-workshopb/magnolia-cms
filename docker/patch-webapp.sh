@@ -43,7 +43,8 @@ export DBDS
 if grep -q '<DataStore' "$CONF"; then
   perl -0pi -e 's{<DataStore\b.*?</DataStore>}{$ENV{DBDS}}s' "$CONF"
 else
-  perl -0pi -e 's{(\n\s*<Workspaces\b)}{\n  $ENV{DBDS}$1}' "$CONF"
+  # DTD order (Jackrabbit 2.0): DataStore comes after Versioning/SearchIndex/Cluster -> append at the end
+  perl -0pi -e 's{\n</Repository>}{\n  $ENV{DBDS}\n</Repository>}' "$CONF"
 fi
 if ! grep -q 'core.data.db.DbDataStore' "$CONF"; then
   echo "ERROR: DbDataStore could not be inserted into $CONF" >&2

@@ -55,6 +55,12 @@ Steps 3 and 2 can run in parallel in two Terminal windows.
 - [ ] Alarm e-mail confirmed, snapshots listed by `90-ops.sh`
 - [ ] Copy `secrets/` and `keys/` into your password manager. They are **not** in Git
 
+## Backups – what lives where
+
+- PostgreSQL (`mgnl-db`, daily backups): all content nodes, versions and binaries (`DbDataStore`).
+- Instance disk `/srv/magnolia` (daily auto snapshots): Jackrabbit repository FileSystem (namespace + node-type registry), search index, logs, publishing key pair.
+- A restore needs **both** from about the same time: DB snapshot + instance snapshot.
+
 ## Updates
 
 ```
