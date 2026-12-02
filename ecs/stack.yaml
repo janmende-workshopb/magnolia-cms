@@ -1,0 +1,578 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Magnolia 6.4 CE demo on ECS Fargate (Spot): author + 1 public, RDS PostgreSQL (2 databases),
+  EFS for each instance's local repository files, ALB, CloudFront for site and author.
+
+Parameters:
+  Prefix:
+    Type: String
+    Default: mgnl
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Two subnets in different AZs (default VPC public subnets)
+  ImageUri:
+    Type: String
+    Description: ECR image URI with tag
+  AdminIps:
+    Type: String
+    Description: Comma-separated IPv4 addresses allowed to open the author, e.g. "85.122.161.10"
+  CloudFrontPrefixListId:
+    Type: String
+    Description: Managed prefix list com.amazonaws.global.cloudfront.origin-facing
+  DbInstanceClass:
+    Type: String
+    Default: db.t4g.micro
+  DbEngineVersion:
+    Type: String
+    Description: Full PostgreSQL 16.x version (looked up by the deploy script)
+  DbMultiAz:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+  UseSpot:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: Fargate Spot (~70 % cheaper, tasks can be interrupted - fine for a demo)
+  AuthorDesiredCount:
+    Type: Number
+    Default: 0
+    AllowedValues: [0, 1]
+  PublicDesiredCount:
+    Type: Number
+    Default: 0
+    AllowedValues: [0, 1]
+  AuthorCpu:
+    Type: Number
+    Default: 1024
+  AuthorMemory:
+    Type: Number
+    Default: 4096
+  AuthorHeap:
+    Type: String
+    Default: 2560m
+  PublicCpu:
+    Type: Number
+    Default: 1024
+  PublicMemory:
+    Type: Number
+    Default: 2048
+  PublicHeap:
+    Type: String
+    Default: 1280m
+
+Conditions:
+  MultiAz: !Equals [!Ref DbMultiAz, "true"]
+  Spot: !Equals [!Ref UseSpot, "true"]
+
+Resources:
+  # ---------------------------------------------------------------- security groups
+  AlbSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: !Sub "${Prefix} ALB - CloudFront only"
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        # one rule for both listeners (80 site, 8081 author): the prefix list counts ~55 rules
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 8081
+          SourcePrefixListId: !Ref CloudFrontPrefixListId
+      Tags: [{Key: Name, Value: !Sub "${Prefix}-alb"}]
+
+  TaskSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: !Sub "${Prefix} Magnolia tasks"
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8080
+          ToPort: 8080
+          SourceSecurityGroupId: !Ref AlbSG
+      Tags: [{Key: Name, Value: !Sub "${Prefix}-tasks"}]
+
+  TaskSGSelf:  # author -> publics (publishing)
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref TaskSG
+      IpProtocol: tcp
+      FromPort: 8080
+      ToPort: 8080
+      SourceSecurityGroupId: !Ref TaskSG
+
+  DbSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: !Sub "${Prefix} PostgreSQL"
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref TaskSG
+      Tags: [{Key: Name, Value: !Sub "${Prefix}-db"}]
+
+  EfsSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: !Sub "${Prefix} EFS"
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 2049
+          ToPort: 2049
+          SourceSecurityGroupId: !Ref TaskSG
+      Tags: [{Key: Name, Value: !Sub "${Prefix}-efs"}]
+
+  # ---------------------------------------------------------------- database
+  DbSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub "${Prefix}/db-master"
+      GenerateSecretString:
+        SecretStringTemplate: '{"username":"mgnladmin"}'
+        GenerateStringKey: password
+        PasswordLength: 32
+        ExcludePunctuation: true
+
+  DbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: !Sub "${Prefix} database"
+      SubnetIds: !Ref SubnetIds
+
+  Db:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      DBInstanceIdentifier: !Sub "${Prefix}-db"
+      Engine: postgres
+      EngineVersion: !Ref DbEngineVersion
+      DBInstanceClass: !Ref DbInstanceClass
+      MultiAZ: !If [MultiAz, true, false]
+      AllocatedStorage: "20"
+      MaxAllocatedStorage: 100
+      StorageType: gp3
+      StorageEncrypted: true
+      DBName: mgnl_author
+      MasterUsername: !Sub "{{resolve:secretsmanager:${DbSecret}:SecretString:username}}"
+      MasterUserPassword: !Sub "{{resolve:secretsmanager:${DbSecret}:SecretString:password}}"
+      DBSubnetGroupName: !Ref DbSubnetGroup
+      VPCSecurityGroups: [!Ref DbSG]
+      PubliclyAccessible: false
+      BackupRetentionPeriod: 7
+      PreferredBackupWindow: "00:00-00:30"
+      PreferredMaintenanceWindow: "sun:01:00-sun:01:30"
+      AutoMinorVersionUpgrade: true
+      CopyTagsToSnapshot: true
+
+  # ---------------------------------------------------------------- EFS (repository FileSystem, index, logs)
+  Efs:
+    Type: AWS::EFS::FileSystem
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Encrypted: true
+      PerformanceMode: generalPurpose
+      ThroughputMode: elastic
+      BackupPolicy: {Status: ENABLED}
+      FileSystemTags: [{Key: Name, Value: !Sub "${Prefix}-data"}]
+
+  EfsMount1:
+    Type: AWS::EFS::MountTarget
+    Properties:
+      FileSystemId: !Ref Efs
+      SubnetId: !Select [0, !Ref SubnetIds]
+      SecurityGroups: [!Ref EfsSG]
+  EfsMount2:
+    Type: AWS::EFS::MountTarget
+    Properties:
+      FileSystemId: !Ref Efs
+      SubnetId: !Select [1, !Ref SubnetIds]
+      SecurityGroups: [!Ref EfsSG]
+
+  ApAuthor:
+    Type: AWS::EFS::AccessPoint
+    Properties:
+      FileSystemId: !Ref Efs
+      PosixUser: {Uid: "0", Gid: "0"}
+      RootDirectory: {Path: /author, CreationInfo: {OwnerUid: "0", OwnerGid: "0", Permissions: "750"}}
+  ApPublic1:
+    Type: AWS::EFS::AccessPoint
+    Properties:
+      FileSystemId: !Ref Efs
+      PosixUser: {Uid: "0", Gid: "0"}
+      RootDirectory: {Path: /public1, CreationInfo: {OwnerUid: "0", OwnerGid: "0", Permissions: "750"}}
+  ApShared:  # publishing key pair written by the author, read by the publics
+    Type: AWS::EFS::AccessPoint
+    Properties:
+      FileSystemId: !Ref Efs
+      PosixUser: {Uid: "0", Gid: "0"}
+      RootDirectory: {Path: /shared, CreationInfo: {OwnerUid: "0", OwnerGid: "0", Permissions: "750"}}
+
+  # ---------------------------------------------------------------- ECS basics
+  Cluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: !Ref Prefix
+      CapacityProviders: [FARGATE, FARGATE_SPOT]
+
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/ecs/${Prefix}"
+      RetentionInDays: 30
+
+  Namespace:
+    Type: AWS::ServiceDiscovery::PrivateDnsNamespace
+    Properties:
+      Name: !Sub "${Prefix}.local"
+      Vpc: !Ref VpcId
+
+  SdPublic1:
+    Type: AWS::ServiceDiscovery::Service
+    Properties:
+      Name: public1
+      NamespaceId: !Ref Namespace
+      DnsConfig: {DnsRecords: [{Type: A, TTL: 10}], RoutingPolicy: MULTIVALUE}
+      HealthCheckCustomConfig: {FailureThreshold: 1}
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: ecs-tasks.amazonaws.com}, Action: sts:AssumeRole}]
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+      Policies:
+        - PolicyName: read-db-secret
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement: [{Effect: Allow, Action: secretsmanager:GetSecretValue, Resource: !Ref DbSecret}]
+
+  TaskRole:  # ECS Exec (aws ecs execute-command) for debugging
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: ecs-tasks.amazonaws.com}, Action: sts:AssumeRole}]
+      Policies:
+        - PolicyName: ecs-exec
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [ssmmessages:CreateControlChannel, ssmmessages:CreateDataChannel, ssmmessages:OpenControlChannel, ssmmessages:OpenDataChannel]
+                Resource: "*"
+
+  # ---------------------------------------------------------------- task definitions
+  TdAuthor:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub "${Prefix}-author"
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: !Ref AuthorCpu
+      Memory: !Ref AuthorMemory
+      RuntimePlatform: {CpuArchitecture: X86_64, OperatingSystemFamily: LINUX}
+      ExecutionRoleArn: !GetAtt ExecutionRole.Arn
+      TaskRoleArn: !GetAtt TaskRole.Arn
+      Volumes:
+        - Name: data
+          EFSVolumeConfiguration: {FilesystemId: !Ref Efs, TransitEncryption: ENABLED, AuthorizationConfig: {AccessPointId: !Ref ApAuthor}}
+        - Name: shared
+          EFSVolumeConfiguration: {FilesystemId: !Ref Efs, TransitEncryption: ENABLED, AuthorizationConfig: {AccessPointId: !Ref ApShared}}
+      ContainerDefinitions:
+        - Name: magnolia
+          Image: !Ref ImageUri
+          Essential: true
+          StopTimeout: 120
+          PortMappings: [{ContainerPort: 8080, Protocol: tcp}]
+          MountPoints:
+            - {SourceVolume: data, ContainerPath: /magnolia}
+            - {SourceVolume: shared, ContainerPath: /shared}
+          Environment:
+            - {Name: MGNL_ROLE, Value: author}
+            - {Name: HEAP, Value: !Ref AuthorHeap}
+            - {Name: DB_URL, Value: !Sub "jdbc:postgresql://${Db.Endpoint.Address}:${Db.Endpoint.Port}/mgnl_author"}
+            - {Name: MGNL_KEY_LOCATION, Value: /shared/magnolia-activation-keypair.properties}
+            - {Name: RECEIVERS, Value: !Sub "public1=http://public1.${Prefix}.local:8080"}
+          Secrets:
+            - {Name: DB_USER, ValueFrom: !Sub "${DbSecret}:username::"}
+            - {Name: DB_PASSWORD, ValueFrom: !Sub "${DbSecret}:password::"}
+          LogConfiguration:
+            LogDriver: awslogs
+            Options: {awslogs-group: !Ref LogGroup, awslogs-region: !Ref AWS::Region, awslogs-stream-prefix: author}
+
+  TdPublic1:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub "${Prefix}-public1"
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: !Ref PublicCpu
+      Memory: !Ref PublicMemory
+      RuntimePlatform: {CpuArchitecture: X86_64, OperatingSystemFamily: LINUX}
+      ExecutionRoleArn: !GetAtt ExecutionRole.Arn
+      TaskRoleArn: !GetAtt TaskRole.Arn
+      Volumes:
+        - Name: data
+          EFSVolumeConfiguration: {FilesystemId: !Ref Efs, TransitEncryption: ENABLED, AuthorizationConfig: {AccessPointId: !Ref ApPublic1}}
+        - Name: shared
+          EFSVolumeConfiguration: {FilesystemId: !Ref Efs, TransitEncryption: ENABLED, AuthorizationConfig: {AccessPointId: !Ref ApShared}}
+      ContainerDefinitions:
+        - Name: magnolia
+          Image: !Ref ImageUri
+          Essential: true
+          StopTimeout: 120
+          PortMappings: [{ContainerPort: 8080, Protocol: tcp}]
+          MountPoints:
+            - {SourceVolume: data, ContainerPath: /magnolia}
+            - {SourceVolume: shared, ContainerPath: /shared, ReadOnly: true}
+          Environment:
+            - {Name: MGNL_ROLE, Value: public}
+            - {Name: HEAP, Value: !Ref PublicHeap}
+            - {Name: DB_URL, Value: !Sub "jdbc:postgresql://${Db.Endpoint.Address}:${Db.Endpoint.Port}/mgnl_public1"}
+            - {Name: MGNL_KEY_LOCATION, Value: /shared/magnolia-activation-keypair.properties}
+          Secrets:
+            - {Name: DB_USER, ValueFrom: !Sub "${DbSecret}:username::"}
+            - {Name: DB_PASSWORD, ValueFrom: !Sub "${DbSecret}:password::"}
+          LogConfiguration:
+            LogDriver: awslogs
+            Options: {awslogs-group: !Ref LogGroup, awslogs-region: !Ref AWS::Region, awslogs-stream-prefix: public1}
+
+  # One-off task: creates mgnl_public1 (mgnl_author is created by RDS)
+  TdDbInit:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub "${Prefix}-dbinit"
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: "256"
+      Memory: "512"
+      ExecutionRoleArn: !GetAtt ExecutionRole.Arn
+      ContainerDefinitions:
+        - Name: psql
+          Image: public.ecr.aws/docker/library/postgres:16
+          Essential: true
+          Command: ["sh", "-c", "echo \"$SQL\" | psql -v ON_ERROR_STOP=1"]
+          Environment:
+            - {Name: PGHOST, Value: !GetAtt Db.Endpoint.Address}
+            - {Name: PGPORT, Value: !GetAtt Db.Endpoint.Port}
+            - {Name: PGDATABASE, Value: mgnl_author}
+            - Name: SQL
+              Value: |
+                SELECT 'CREATE DATABASE mgnl_public1' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'mgnl_public1')\gexec
+                SELECT datname FROM pg_database WHERE datname LIKE 'mgnl_%' ORDER BY 1;
+          Secrets:
+            - {Name: PGUSER, ValueFrom: !Sub "${DbSecret}:username::"}
+            - {Name: PGPASSWORD, ValueFrom: !Sub "${DbSecret}:password::"}
+          LogConfiguration:
+            LogDriver: awslogs
+            Options: {awslogs-group: !Ref LogGroup, awslogs-region: !Ref AWS::Region, awslogs-stream-prefix: dbinit}
+
+  # ---------------------------------------------------------------- load balancer
+  Alb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: !Sub "${Prefix}-alb"
+      Scheme: internet-facing
+      Type: application
+      Subnets: !Ref SubnetIds
+      SecurityGroups: [!Ref AlbSG]
+      LoadBalancerAttributes:
+        - {Key: idle_timeout.timeout_seconds, Value: "300"}
+
+  TgPublic:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: !Sub "${Prefix}-public"
+      VpcId: !Ref VpcId
+      TargetType: ip
+      Protocol: HTTP
+      Port: 8080
+      HealthCheckPath: /health/index.html
+      HealthCheckIntervalSeconds: 30
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 5
+      TargetGroupAttributes:
+        - {Key: deregistration_delay.timeout_seconds, Value: "30"}
+
+  TgAuthor:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: !Sub "${Prefix}-author"
+      VpcId: !Ref VpcId
+      TargetType: ip
+      Protocol: HTTP
+      Port: 8080
+      HealthCheckPath: /health/index.html
+      HealthCheckIntervalSeconds: 30
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 5
+      TargetGroupAttributes:
+        - {Key: deregistration_delay.timeout_seconds, Value: "30"}
+
+  ListenerSite:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Alb
+      Port: 80
+      Protocol: HTTP
+      DefaultActions: [{Type: forward, TargetGroupArn: !Ref TgPublic}]
+
+  ListenerAuthor:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Alb
+      Port: 8081
+      Protocol: HTTP
+      DefaultActions: [{Type: forward, TargetGroupArn: !Ref TgAuthor}]
+
+  # ---------------------------------------------------------------- services
+  # Max 100 % / min 0 %: never two tasks of the same instance at once (one Jackrabbit per DB + EFS dir).
+  SvcAuthor:
+    Type: AWS::ECS::Service
+    DependsOn: [ListenerAuthor, EfsMount1, EfsMount2]
+    Properties:
+      ServiceName: author
+      Cluster: !Ref Cluster
+      TaskDefinition: !Ref TdAuthor
+      DesiredCount: !Ref AuthorDesiredCount
+      CapacityProviderStrategy:
+        - {CapacityProvider: !If [Spot, FARGATE_SPOT, FARGATE], Weight: 1}
+      EnableExecuteCommand: true
+      HealthCheckGracePeriodSeconds: 1800
+      DeploymentConfiguration: {MinimumHealthyPercent: 0, MaximumPercent: 100}
+      NetworkConfiguration:
+        AwsvpcConfiguration: {AssignPublicIp: ENABLED, SecurityGroups: [!Ref TaskSG], Subnets: !Ref SubnetIds}
+      LoadBalancers: [{ContainerName: magnolia, ContainerPort: 8080, TargetGroupArn: !Ref TgAuthor}]
+
+  SvcPublic1:
+    Type: AWS::ECS::Service
+    DependsOn: [ListenerSite, EfsMount1, EfsMount2]
+    Properties:
+      ServiceName: public1
+      Cluster: !Ref Cluster
+      TaskDefinition: !Ref TdPublic1
+      DesiredCount: !Ref PublicDesiredCount
+      CapacityProviderStrategy:
+        - {CapacityProvider: !If [Spot, FARGATE_SPOT, FARGATE], Weight: 1}
+      EnableExecuteCommand: true
+      HealthCheckGracePeriodSeconds: 1800
+      DeploymentConfiguration: {MinimumHealthyPercent: 0, MaximumPercent: 100}
+      NetworkConfiguration:
+        AwsvpcConfiguration: {AssignPublicIp: ENABLED, SecurityGroups: [!Ref TaskSG], Subnets: !Ref SubnetIds}
+      LoadBalancers: [{ContainerName: magnolia, ContainerPort: 8080, TargetGroupArn: !Ref TgPublic}]
+      ServiceRegistries: [{RegistryArn: !GetAtt SdPublic1.Arn}]
+
+  # ---------------------------------------------------------------- CloudFront
+  SiteCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub "${Prefix}-site"
+        DefaultTTL: 300
+        MinTTL: 0
+        MaxTTL: 86400
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+          CookiesConfig: {CookieBehavior: none}
+          HeadersConfig: {HeaderBehavior: none}
+          QueryStringsConfig: {QueryStringBehavior: all}
+
+  AuthorIpFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub "${Prefix}-author-ip-allowlist"
+      AutoPublish: true
+      FunctionConfig: {Comment: Allow the author only from AdminIps, Runtime: cloudfront-js-2.0}
+      FunctionCode: !Sub |
+        var allowed = "${AdminIps}".split(",").map(function (s) { return s.trim(); });
+        function handler(event) {
+          if (allowed.indexOf(event.viewer.ip) >= 0) { return event.request; }
+          return { statusCode: 403, statusDescription: "Forbidden",
+                   headers: { "content-type": { value: "text/plain" } },
+                   body: { encoding: "text", data: "Forbidden" } };
+        }
+
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub "${Prefix} public site"
+        HttpVersion: http2and3
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: alb
+            DomainName: !GetAtt Alb.DNSName
+            CustomOriginConfig: {HTTPPort: 80, OriginProtocolPolicy: http-only, OriginReadTimeout: 60}
+        DefaultCacheBehavior:
+          TargetOriginId: alb
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: !Ref SiteCachePolicy
+        CacheBehaviors:
+          - PathPattern: "/.magnolia/*"
+            TargetOriginId: alb
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad      # Managed-CachingDisabled
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac # Managed-AllViewerExceptHostHeader
+          - PathPattern: "/.rest/*"
+            TargetOriginId: alb
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+
+  AuthorDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub "${Prefix} author (IP restricted)"
+        HttpVersion: http2
+        IPV6Enabled: false   # the allow-list holds IPv4 addresses
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: alb-author
+            DomainName: !GetAtt Alb.DNSName
+            CustomOriginConfig: {HTTPPort: 8081, OriginProtocolPolicy: http-only, OriginReadTimeout: 60}
+        DefaultCacheBehavior:
+          TargetOriginId: alb-author
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad        # Managed-CachingDisabled
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac   # Managed-AllViewerExceptHostHeader
+          FunctionAssociations:
+            - {EventType: viewer-request, FunctionARN: !GetAtt AuthorIpFunction.FunctionMetadata.FunctionARN}
+
+Outputs:
+  SiteUrl:
+    Value: !Sub "https://${SiteDistribution.DomainName}/"
+  AuthorUrl:
+    Value: !Sub "https://${AuthorDistribution.DomainName}/.magnolia/admincentral"
+  AlbDns:
+    Value: !GetAtt Alb.DNSName
+  DbEndpoint:
+    Value: !GetAtt Db.Endpoint.Address
+  DbSecretArn:
+    Value: !Ref DbSecret
+  ClusterName:
+    Value: !Ref Cluster
+  TaskSecurityGroup:
+    Value: !Ref TaskSG
+  DbInitTaskDefinition:
+    Value: !Ref TdDbInit
+  EfsId:
+    Value: !Ref Efs

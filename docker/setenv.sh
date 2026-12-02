@@ -2,7 +2,8 @@
 # Tomcat setenv.sh: turns container environment into Magnolia/JVM settings.
 #
 # Required env:  MGNL_ROLE (author|public), DB_URL, DB_USER, DB_PASSWORD
-# Optional env:  HEAP (default 4g), RECEIVERS (author only), e.g.
+# Optional env:  HEAP (default 4g), MGNL_KEY_LOCATION (publishing key pair file),
+#                RECEIVERS (author only), e.g.
 #                RECEIVERS="public1=http://172.26.1.10:8080,public2=http://172.26.2.20:8080"
 
 : "${MGNL_ROLE:?MGNL_ROLE must be author or public}"
@@ -22,6 +23,7 @@ sed -i '/^# >>> lightsail (runtime)/,/^# <<< lightsail (runtime)/d' "$PROPS"
 cat >> "$PROPS" <<EOF
 # >>> lightsail (runtime)
 magnolia.bootstrap.authorInstance=$IS_AUTHOR
+${MGNL_KEY_LOCATION:+magnolia.author.key.location=$MGNL_KEY_LOCATION}
 # <<< lightsail (runtime)
 EOF
 
