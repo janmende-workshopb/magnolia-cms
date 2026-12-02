@@ -16,7 +16,7 @@ create_instance() { # name bundle az
     --blueprint-id "$OS_BLUEPRINT" \
     --bundle-id "$bundle" \
     --user-data "file://$PROJECT_DIR/scripts/cloud-init.sh" \
-    --add-ons 'addOnType=AutoSnapshot,autoSnapshotAddOnRequest={snapshotTimeOfDay=01:30}' \
+    --add-ons 'addOnType=AutoSnapshot,autoSnapshotAddOnRequest={snapshotTimeOfDay=02:00}' \
     --tags key=project,value=magnolia >/dev/null
   ok "Creating $name"
 }
