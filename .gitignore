@@ -5,3 +5,4 @@ state/
 build/
 webapp/target/
 .DS_Store
+logs/
