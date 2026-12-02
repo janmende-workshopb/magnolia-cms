@@ -47,6 +47,15 @@ First steps in the author:
 Edit `.ftl`, `.yaml` or `.css` in `light-modules/workshop` and reload the browser.
 New templates or dialogs are picked up automatically as well.
 
+### Deploy Java/module changes without rebuilding the image
+
+```bash
+./deploy.sh            # build workshop-module.jar, copy it into author + public, restart them
+./deploy.sh author     # only the author
+```
+Uses local Maven if installed, otherwise a throwaway Maven container. After `docker compose up --build`
+or a re-created container, the image's jar is back – run `./deploy.sh` again.
+
 Stop with `docker compose down`; `docker compose down -v` also deletes the local content.
 
 ## Build
