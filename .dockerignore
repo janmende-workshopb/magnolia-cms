@@ -11,3 +11,4 @@ logs/
 ecs/
 .git/
 *.md
+magnolia-project/deploy/

@@ -50,11 +50,13 @@ New templates or dialogs are picked up automatically as well.
 ### Deploy Java/module changes without rebuilding the image
 
 ```bash
-./deploy.sh            # build workshop-module.jar, copy it into author + public, restart them
+./deploy.sh            # build workshop-module.jar into deploy/lib/, restart author + public
 ./deploy.sh author     # only the author
 ```
-Uses local Maven if installed, otherwise a throwaway Maven container. After `docker compose up --build`
-or a re-created container, the image's jar is back – run `./deploy.sh` again.
+`deploy/lib` is a folder on your Mac, mounted into both containers and loaded before the image's
+`WEB-INF/lib`, so the deployed jar stays after restarts, `docker compose down/up` and image rebuilds.
+Delete `deploy/lib/*.jar` to fall back to the jar inside the image.
+Uses local Maven if installed, otherwise a throwaway Maven container.
 
 Stop with `docker compose down`; `docker compose down -v` also deletes the local content.
 

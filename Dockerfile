@@ -40,7 +40,7 @@ COPY docker/setenv.sh /usr/local/tomcat/bin/setenv.sh
 # Plain Tomcat page for load balancer health checks (bypasses Magnolia)
 COPY docker/health/ /usr/local/tomcat/webapps/health/
 
-RUN chmod +x /usr/local/tomcat/bin/setenv.sh && mkdir -p /magnolia
+RUN chmod +x /usr/local/tomcat/bin/setenv.sh && mkdir -p /magnolia /opt/magnolia-lib
 VOLUME /magnolia
 EXPOSE 8080
 CMD ["catalina.sh", "run"]

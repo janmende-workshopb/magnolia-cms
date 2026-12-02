@@ -8,6 +8,14 @@
   <!-- Rules in WEB-INF/rewrite.config, written by setenv.sh per role
        (public: block AdminCentral for traffic coming through the load balancer) -->
   <Valve className="org.apache.catalina.valves.rewrite.RewriteValve"/>
+
+  <!-- Extra jars (e.g. a freshly built workshop-module.jar) from /opt/magnolia-lib.
+       Loaded as part of WEB-INF/lib; a jar with the same file name replaces the one in the image.
+       Locally this folder is mounted from magnolia-project/deploy/lib (see docker-compose.yml). -->
+  <Resources>
+    <PreResources className="org.apache.catalina.webresources.DirResourceSet"
+                  base="/opt/magnolia-lib" webAppMount="/WEB-INF/lib"/>
+  </Resources>
   <Resource name="jdbc/magnolia"
             auth="Container"
             type="javax.sql.DataSource"

@@ -1,5 +1,6 @@
 # Local development: PostgreSQL + Magnolia author + public, same image as on AWS.
 # Templates in ./light-modules/workshop are mounted -> edit a .ftl/.yaml, reload the page.
+# Jars in ./deploy/lib are loaded before the image's WEB-INF/lib -> ./deploy.sh puts the module jar there.
 #
 #   cd magnolia-project
 #   docker compose up --build          # first start: 5-15 min (module installation)
@@ -46,6 +47,8 @@ services:
       - author-data:/magnolia
       - shared:/shared
       - ./light-modules/workshop:/magnolia/light-modules/workshop
+      - ./deploy/lib:/opt/magnolia-lib:ro
+      - ../docker/ROOT.xml:/usr/local/tomcat/conf/Catalina/localhost/ROOT.xml:ro
 
   public:
     image: magnolia-workshop:dev
@@ -65,6 +68,8 @@ services:
       - public-data:/magnolia
       - shared:/shared:ro
       - ./light-modules/workshop:/magnolia/light-modules/workshop
+      - ./deploy/lib:/opt/magnolia-lib:ro
+      - ../docker/ROOT.xml:/usr/local/tomcat/conf/Catalina/localhost/ROOT.xml:ro
 
 volumes:
   pgdata:

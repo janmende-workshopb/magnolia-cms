@@ -6,3 +6,6 @@ build/
 **/target/
 .DS_Store
 logs/
+
+# jars deployed by magnolia-project/deploy.sh
+magnolia-project/deploy/lib/*.jar
