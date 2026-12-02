@@ -8,7 +8,7 @@ KEYFILE=/srv/magnolia/magnolia-activation-keypair.properties
 TMP="$SECRETS_DIR/magnolia-activation-keypair.properties"
 
 rssh "$AUTHOR_NAME" "sudo test -s $KEYFILE" || die "Author has no $KEYFILE yet.
-  Log in to https://$AUTHOR_DOMAIN/.magnolia/admincentral once, then re-run.
+  Log in to https://$(author_host)/.magnolia/admincentral once, then re-run.
   If it still does not appear, check 'magnolia.author.key.location' in the Magnolia publishing docs for 6.4."
 
 log "Fetching key pair from the author"

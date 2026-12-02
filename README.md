@@ -11,11 +11,20 @@ author --publish over private IPs--> public1, public2
 author, public1, public2 -> Lightsail PostgreSQL (mgnl_author / mgnl_public1 / mgnl_public2, binaries in DB)
 ```
 
+## Addresses
+
+- **Without custom domains** (default, `HOSTED_ZONE_NAME`/`SITE_DOMAIN`/`AUTHOR_DOMAIN` empty):
+  public site `https://<id>.cloudfront.net/` (printed by `65-cdn.sh`, also in `state/cdn.env`),
+  author `https://<static-ip-with-dashes>.sslip.io/.magnolia/admincentral` (printed by `30-instances.sh`).
+  Nothing is written to Route 53.
+- **With custom domains:** set all three; the scripts create the certificate and the Route 53 records.
+  You can switch later by filling them in and re-running `30-instances.sh`, `50-deploy-magnolia.sh author` and `65-cdn.sh`.
+
 ## Prerequisites (Mac)
 
 - AWS CLI v2 with a profile that has Lightsail and Route 53 rights (`aws configure --profile magnolia`)
 - Docker Desktop (running), `jq` (`brew install jq`)
-- A public Route 53 hosted zone for your domain
+- Optional: a public Route 53 hosted zone, if you want your own domain
 - Internet access to `nexus.magnolia-cms.com` (Maven downloads during the image build)
 
 ## Steps
@@ -29,7 +38,7 @@ author, public1, public2 -> Lightsail PostgreSQL (mgnl_author / mgnl_public1 / m
 | 4 | `scripts/30-instances.sh` | 3 instances, auto snapshots, author static IP, firewalls, `author.` DNS record | 10 min |
 | 5 | `scripts/40-create-databases.sh` | Roles + databases `mgnl_author`, `mgnl_public1`, `mgnl_public2` | 1 min |
 | 6 | `scripts/50-deploy-magnolia.sh all` | Uploads the image, starts Magnolia on all three hosts + Caddy on the author | 20–60 min |
-| 7 | Log in at `https://author.<domain>/.magnolia/admincentral` | **Change the `superuser` password** on the author right away | 5 min |
+| 7 | Log in at `https://<author address>/.magnolia/admincentral` | **Change the `superuser` password** on the author right away | 5 min |
 | 8 | `scripts/55-publishing-keys.sh` | Copies the author's publishing key pair to the publics | 2 min |
 | 9 | `scripts/60-loadbalancer.sh` | Load balancer for the publics | 5 min |
 | 10 | `scripts/65-cdn.sh` | Certificate, CDN distribution, `www.` DNS record | 20–40 min |
@@ -41,8 +50,8 @@ Steps 3 and 2 can run in parallel in two Terminal windows.
 
 - [ ] `superuser` password changed on **all three** instances. On the publics, AdminCentral is blocked for visitors, so reach it with an SSH tunnel: `ssh -i keys/lightsail-default-eu-central-1.pem -L 8081:localhost:8080 ubuntu@<public-ip>`, then open `http://localhost:8081/.magnolia/admincentral`
 - [ ] In the author: **Publishing** shows the receivers `public1` and `public2`. They come from `/magnolia/light-modules/lightsail-config/decorations/publishing-core/config.yaml`, which `setenv.sh` generates. If they are missing, add them in the Configuration app under `publishing-core`
-- [ ] Publish a test page; it shows on both publics and on `https://www.<domain>/` (CDN TTL is 5 minutes for pages)
-- [ ] `https://www.<domain>/.magnolia/admincentral` returns 403
+- [ ] Publish a test page; it shows on both publics and on the public site address (CDN TTL is 5 minutes for pages)
+- [ ] `<public site>/.magnolia/admincentral` returns 403
 - [ ] Alarm e-mail confirmed, snapshots listed by `90-ops.sh`
 - [ ] Copy `secrets/` and `keys/` into your password manager. They are **not** in Git
 

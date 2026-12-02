@@ -74,8 +74,10 @@ EOF
   wait_started "$name"
 }
 
+AUTHOR_HOST=$(author_host)
+
 deploy_caddy() {
-  log "TLS proxy (Caddy) for https://$AUTHOR_DOMAIN on $AUTHOR_NAME"
+  log "TLS proxy (Caddy) for https://$AUTHOR_HOST on $AUTHOR_NAME"
   local remote
   remote=$(cat <<EOF
 set -eu
@@ -83,7 +85,7 @@ sudo tee /etc/magnolia/Caddyfile >/dev/null <<'CADDY'
 {
   email $ALERT_EMAIL
 }
-$AUTHOR_DOMAIN {
+$AUTHOR_HOST {
   encode gzip
   reverse_proxy magnolia:8080
 }
@@ -114,5 +116,5 @@ case "$TARGET" in
   *) die "Usage: $0 all|author|public1|public2 [tag]" ;;
 esac
 
-ok "Deployed $IMAGE to $TARGET. Author: https://$AUTHOR_DOMAIN/.magnolia/admincentral"
+ok "Deployed $IMAGE to $TARGET. Author: https://$AUTHOR_HOST/.magnolia/admincentral"
 echo "   Next (first time): scripts/55-publishing-keys.sh, then 60-loadbalancer.sh"

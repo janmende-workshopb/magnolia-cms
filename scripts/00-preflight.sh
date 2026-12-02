@@ -4,7 +4,7 @@
 . "$(dirname "$0")/lib.sh"
 
 log "Local tools"
-require_cmd aws docker jq ssh scp openssl
+require_cmd aws docker jq ssh scp openssl curl
 ok "aws $(aws --version 2>&1 | cut -d' ' -f1), docker, jq, ssh, openssl present"
 docker info >/dev/null 2>&1 || die "Docker is installed but not running - start Docker Desktop"
 ok "Docker is running"
@@ -16,11 +16,18 @@ log "Config sanity"
 case "$SITE_DOMAIN$AUTHOR_DOMAIN$HOSTED_ZONE_NAME$ALERT_EMAIL$ADMIN_CIDRS" in
   *example.de*|*203.0.113.*) die "config.env still contains example values" ;;
 esac
-case "$SITE_DOMAIN" in *."$HOSTED_ZONE_NAME") ;; *) die "SITE_DOMAIN must be inside HOSTED_ZONE_NAME" ;; esac
-case "$AUTHOR_DOMAIN" in *."$HOSTED_ZONE_NAME") ;; *) die "AUTHOR_DOMAIN must be inside HOSTED_ZONE_NAME" ;; esac
-ZONE_ID=$(hosted_zone_id)
-[ -n "$ZONE_ID" ] && [ "$ZONE_ID" != "None" ] || die "Route 53 hosted zone '$HOSTED_ZONE_NAME' not found for this profile"
-ok "Route 53 zone $HOSTED_ZONE_NAME = $ZONE_ID"
+ok "Admin access from: $ADMIN_CIDRS"
+if use_route53; then
+  [ -n "$SITE_DOMAIN" ] && [ -n "$AUTHOR_DOMAIN" ] || die "With HOSTED_ZONE_NAME set, also set SITE_DOMAIN and AUTHOR_DOMAIN"
+  case "$SITE_DOMAIN" in *."$HOSTED_ZONE_NAME") ;; *) die "SITE_DOMAIN must be inside HOSTED_ZONE_NAME" ;; esac
+  case "$AUTHOR_DOMAIN" in *."$HOSTED_ZONE_NAME") ;; *) die "AUTHOR_DOMAIN must be inside HOSTED_ZONE_NAME" ;; esac
+  ZONE_ID=$(hosted_zone_id)
+  [ -n "$ZONE_ID" ] && [ "$ZONE_ID" != "None" ] || die "Route 53 hosted zone '$HOSTED_ZONE_NAME' not found for this profile"
+  ok "Route 53 zone $HOSTED_ZONE_NAME = $ZONE_ID"
+else
+  [ -z "$SITE_DOMAIN$AUTHOR_DOMAIN" ] || die "SITE_DOMAIN/AUTHOR_DOMAIN need HOSTED_ZONE_NAME (or leave all three empty)"
+  ok "No custom domains: public = CDN default domain (*.cloudfront.net), author = <ip>.sslip.io"
+fi
 
 log "OS blueprints (want: $OS_BLUEPRINT)"
 lsail get-blueprints --query "blueprints[?type=='os' && isActive && contains(blueprintId,'ubuntu')].[blueprintId,name,version]" --output table

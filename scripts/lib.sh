@@ -19,6 +19,21 @@ fi
 mkdir -p "$STATE_DIR" "$SECRETS_DIR" "$KEYS_DIR" "$BUILD_DIR"
 chmod 700 "$SECRETS_DIR" "$KEYS_DIR"
 
+# "auto" -> current public IP of this Mac
+if [ "${ADMIN_CIDRS:-}" = "auto" ]; then
+  ADMIN_CIDRS="$(curl -fsS https://checkip.amazonaws.com | tr -d '[:space:]')/32"
+fi
+# Domains are optional; without HOSTED_ZONE_NAME nothing is written to Route 53.
+use_route53() { [ -n "${HOSTED_ZONE_NAME:-}" ]; }
+# Author host name: custom domain, or <ip-with-dashes>.sslip.io once the static IP exists
+author_host() {
+  if [ -n "${AUTHOR_DOMAIN:-}" ]; then echo "$AUTHOR_DOMAIN"; return; fi
+  local ip
+  ip=$(lsail get-static-ip --static-ip-name "$AUTHOR_IP_NAME" --query 'staticIp.ipAddress' --output text 2>/dev/null || true)
+  [ -n "$ip" ] && [ "$ip" != "None" ] || die "Author static IP not allocated yet (30-instances.sh)"
+  echo "$(echo "$ip" | tr '.' '-').sslip.io"
+}
+
 # ---------- names ----------
 DB_NAME="${PREFIX}-db"
 DB_MASTER_USER="dbmasteruser"

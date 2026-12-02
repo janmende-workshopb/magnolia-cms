@@ -55,9 +55,12 @@ lsail put-instance-public-ports --instance-name "$PUBLIC1_NAME" --port-infos "$P
 lsail put-instance-public-ports --instance-name "$PUBLIC2_NAME" --port-infos "$PUBLIC_PORTS" >/dev/null
 ok "Author: 22+443 from $ADMIN_CIDRS, 80 open (Let's Encrypt + redirect). Publics: 22 from $ADMIN_CIDRS"
 
-log "DNS: $AUTHOR_DOMAIN -> $AUTHOR_IP"
-confirm "Create/overwrite Route 53 A record $AUTHOR_DOMAIN -> $AUTHOR_IP?"
-r53_upsert "$AUTHOR_DOMAIN" A "$AUTHOR_IP" 300
+if use_route53; then
+  log "DNS: $AUTHOR_DOMAIN -> $AUTHOR_IP"
+  confirm "Create/overwrite Route 53 A record $AUTHOR_DOMAIN -> $AUTHOR_IP?"
+  r53_upsert "$AUTHOR_DOMAIN" A "$AUTHOR_IP" 300
+fi
+ok "Author address: https://$(author_host)/"
 
 log "Waiting for cloud-init (Docker install) on all hosts"
 for n in "$AUTHOR_NAME" "$PUBLIC1_NAME" "$PUBLIC2_NAME"; do
