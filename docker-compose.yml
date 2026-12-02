@@ -1,0 +1,10 @@
+# Local Magnolia: author (http://localhost:8080) + public (http://localhost:8081) + PostgreSQL.
+# The services are defined in magnolia-project/docker-compose.yml; this file lets you
+# run everything from the repository root:
+#
+#   docker compose up --build -d      # build the workshop project and start
+#   docker compose logs -f author     # follow the author start (first start 5-15 min)
+#   docker compose down               # stop, keep content
+#   docker compose down -v            # stop and delete all local content
+include:
+  - magnolia-project/docker-compose.yml
