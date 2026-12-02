@@ -7,6 +7,12 @@ apt-get update
 apt-get install -y docker.io unattended-upgrades
 systemctl enable --now docker
 usermod -aG docker ubuntu
+# 2 GB swap as a safety net on small plans
+if [ ! -f /swapfile ]; then
+  fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  sysctl -w vm.swappiness=10 && echo 'vm.swappiness=10' > /etc/sysctl.d/99-swappiness.conf
+fi
 mkdir -p /srv/magnolia /etc/magnolia
 chmod 700 /etc/magnolia
 # Docker log rotation
