@@ -1,0 +1,13 @@
+label: Page properties
+form:
+  properties:
+    title:
+      label: Title
+      $type: textField
+      i18n: true
+      required: true
+    description:
+      label: Description (SEO)
+      $type: textField
+      rows: 3
+      i18n: true

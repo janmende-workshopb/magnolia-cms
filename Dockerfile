@@ -5,9 +5,12 @@
 # ---------- 1. Build the WAR ----------
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /src
-COPY webapp/pom.xml ./pom.xml
-RUN mvn -B -q dependency:go-offline || true
-COPY webapp/ ./
+# poms first, so the dependency download is cached between builds
+COPY magnolia-project/pom.xml ./pom.xml
+COPY magnolia-project/workshop-module/pom.xml ./workshop-module/pom.xml
+COPY magnolia-project/workshop-webapp/pom.xml ./workshop-webapp/pom.xml
+RUN mvn -B -q -pl workshop-webapp -am dependency:go-offline || true
+COPY magnolia-project/ ./
 RUN mvn -B package -DskipTests
 
 # ---------- 2. Runtime ----------
@@ -22,7 +25,7 @@ RUN apt-get update \
       "https://repo1.maven.org/maven2/org/postgresql/postgresql/${PG_JDBC_VERSION}/postgresql-${PG_JDBC_VERSION}.jar"
 
 # Exploded webapp, so it can be patched at build time and at startup
-COPY --from=build /src/target/ROOT.war /tmp/ROOT.war
+COPY --from=build /src/workshop-webapp/target/ROOT.war /tmp/ROOT.war
 RUN mkdir -p /usr/local/tomcat/webapps/ROOT \
  && cd /usr/local/tomcat/webapps/ROOT \
  && unzip -q /tmp/ROOT.war \

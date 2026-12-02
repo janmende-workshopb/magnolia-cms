@@ -1,0 +1,14 @@
+title: Workshop page
+templateScript: /workshop/templates/pages/home.ftl
+renderType: freemarker
+dialog: workshop:pages/home
+visible: true
+
+areas:
+  main:
+    title: Main content
+    availableComponents:
+      text-image:
+        id: workshop:components/text-image
+      teaser:
+        id: workshop:components/teaser

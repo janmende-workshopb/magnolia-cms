@@ -1,0 +1,4 @@
+title: Teaser
+templateScript: /workshop/templates/components/teaser.ftl
+renderType: freemarker
+dialog: workshop:components/teaser

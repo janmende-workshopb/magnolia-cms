@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Magnolia module "workshop".
+  - src/main/resources/META-INF/magnolia/workshop.xml : module descriptor
+  - src/main/java                                     : Java code (models, services) when needed
+  - ../light-modules/workshop                         : templates, components, dialogs, CSS
+                                                        (packaged into this jar under /workshop/...)
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>de.aiinformatics.magnolia</groupId>
+    <artifactId>workshop-project</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>workshop-module</artifactId>
+  <packaging>jar</packaging>
+  <name>Magnolia workshop module</name>
+  <description>Page templates and components for the Magnolia workshop</description>
+
+  <dependencies>
+    <!-- Uncomment when you add Java code (versions come from magnolia-bundle-parent):
+    <dependency>
+      <groupId>info.magnolia</groupId>
+      <artifactId>magnolia-core</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>info.magnolia</groupId>
+      <artifactId>magnolia-rendering</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    -->
+  </dependencies>
+
+  <build>
+    <resources>
+      <!-- module descriptor: filtered (name, version from this pom) -->
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>META-INF/magnolia/*.xml</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>META-INF/magnolia/*.xml</exclude>
+        </excludes>
+      </resource>
+      <!-- the light module: one source for local hot reload and for the jar -->
+      <resource>
+        <directory>../light-modules</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>**/README.md</exclude>
+        </excludes>
+      </resource>
+    </resources>
+  </build>
+</project>

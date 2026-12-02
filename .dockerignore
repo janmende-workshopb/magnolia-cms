@@ -4,6 +4,10 @@ keys/
 state/
 build/
 scripts/
-webapp/target/
+**/target/
+magnolia-project/docker-compose.yml
+magnolia-project/dev/
+logs/
+ecs/
 .git/
 *.md

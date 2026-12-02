@@ -1,0 +1,20 @@
+[#-- Component "Teaser" (workshop:components/teaser): links to another page --]
+[#assign target = ""]
+[#if content.link?has_content]
+  [#if content.link?starts_with("/")]
+    [#assign target = cmsfn.contentByPath(content.link, "website")!""]
+  [#else]
+    [#assign target = cmsfn.contentById(content.link, "website")!""]
+  [/#if]
+[/#if]
+[#assign headline = content.headline!""]
+[#if !headline?has_content && target?has_content]
+  [#assign headline = target.title!target.@name]
+[/#if]
+<article class="ws-teaser">
+  [#if headline?has_content]<h3>${headline}</h3>[/#if]
+  [#if content.abstract?has_content]<p>${content.abstract}</p>[/#if]
+  [#if target?has_content]
+    <a class="ws-teaser__link" href="${cmsfn.link(target)}">${content.linkText!"Read more"}</a>
+  [/#if]
+</article>

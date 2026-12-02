@@ -1,0 +1,73 @@
+# Local development: PostgreSQL + Magnolia author + public, same image as on AWS.
+# Templates in ./light-modules/workshop are mounted -> edit a .ftl/.yaml, reload the page.
+#
+#   cd magnolia-project
+#   docker compose up --build          # first start: 5-15 min (module installation)
+#   author: http://localhost:8080/.magnolia/admincentral   (superuser / superuser)
+#   public: http://localhost:8081/
+#   docker compose down                # stop (data stays in volumes)
+#   docker compose down -v             # stop and delete all local data
+
+name: magnolia-workshop
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: mgnl
+      POSTGRES_PASSWORD: mgnl
+      POSTGRES_DB: mgnl_author
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./dev/init-db.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mgnl -d mgnl_author"]
+      interval: 5s
+      retries: 20
+
+  author:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: magnolia-workshop:dev
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      MGNL_ROLE: author
+      HEAP: 1536m
+      DB_URL: jdbc:postgresql://db:5432/mgnl_author
+      DB_USER: mgnl
+      DB_PASSWORD: mgnl
+      MGNL_KEY_LOCATION: /shared/magnolia-activation-keypair.properties
+      RECEIVERS: public=http://public:8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - author-data:/magnolia
+      - shared:/shared
+      - ./light-modules/workshop:/magnolia/light-modules/workshop
+
+  public:
+    image: magnolia-workshop:dev
+    depends_on:
+      db: {condition: service_healthy}
+      author: {condition: service_started}
+    environment:
+      MGNL_ROLE: public
+      HEAP: 1024m
+      DB_URL: jdbc:postgresql://db:5432/mgnl_public
+      DB_USER: mgnl
+      DB_PASSWORD: mgnl
+      MGNL_KEY_LOCATION: /shared/magnolia-activation-keypair.properties
+    ports:
+      - "8081:8080"
+    volumes:
+      - public-data:/magnolia
+      - shared:/shared:ro
+      - ./light-modules/workshop:/magnolia/light-modules/workshop
+
+volumes:
+  pgdata:
+  author-data:
+  public-data:
+  shared:

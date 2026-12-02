@@ -1,0 +1,31 @@
+label: Text and image
+form:
+  properties:
+    headline:
+      label: Headline
+      $type: textField
+      i18n: true
+    text:
+      label: Text
+      $type: richTextField
+      i18n: true
+    image:
+      label: Image
+      $type: damLinkField
+    imageAlt:
+      label: Image alt text
+      $type: textField
+      i18n: true
+    imagePosition:
+      label: Image position
+      $type: comboBoxField
+      defaultValue: right
+      datasource:
+        $type: optionListDatasource
+        options:
+          - name: left
+            value: left
+            label: Left
+          - name: right
+            value: right
+            label: Right

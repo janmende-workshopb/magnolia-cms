@@ -3,6 +3,6 @@ secrets/
 keys/
 state/
 build/
-webapp/target/
+**/target/
 .DS_Store
 logs/

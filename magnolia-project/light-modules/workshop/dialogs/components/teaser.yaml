@@ -1,0 +1,19 @@
+label: Teaser
+form:
+  properties:
+    headline:
+      label: Headline (empty = title of the linked page)
+      $type: textField
+      i18n: true
+    abstract:
+      label: Abstract
+      $type: textField
+      rows: 3
+      i18n: true
+    link:
+      label: Linked page
+      $type: pageLinkField
+    linkText:
+      label: Link text
+      $type: textField
+      i18n: true

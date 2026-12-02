@@ -1,0 +1,16 @@
+<!DOCTYPE module SYSTEM "module.dtd" >
+<module>
+  <name>workshop</name>
+  <displayName>${project.name}</displayName>
+  <description>${project.description}</description>
+  <version>${project.version}</version>
+
+  <dependencies>
+    <dependency>
+      <name>core</name>
+      <version>*</version>
+    </dependency>
+    <!-- Add other modules here when your Java code needs them installed first,
+         using the module name from their descriptor (META-INF/magnolia/*.xml). -->
+  </dependencies>
+</module>

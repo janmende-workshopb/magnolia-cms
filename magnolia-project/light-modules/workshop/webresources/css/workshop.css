@@ -1,0 +1,22 @@
+/* Workshop module styles */
+:root { --ws-text: #1d2433; --ws-muted: #5b6478; --ws-accent: #0f6e56; --ws-bg: #f6f7f9; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ws-text); line-height: 1.6; }
+.ws-container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.ws-header { background: var(--ws-accent); color: #fff; padding: 32px 0; }
+.ws-header h1 { margin: 0; font-size: 2rem; }
+main.ws-container { padding-top: 32px; padding-bottom: 48px; }
+.ws-footer { background: var(--ws-bg); color: var(--ws-muted); padding: 24px 0; font-size: .9rem; }
+
+.ws-text-image { display: flex; gap: 32px; align-items: center; margin: 0 0 40px; }
+.ws-text-image--left { flex-direction: row; }
+.ws-text-image--right { flex-direction: row-reverse; }
+.ws-text-image__image { flex: 0 0 40%; margin: 0; }
+.ws-text-image__image img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.ws-text-image__text { flex: 1; }
+@media (max-width: 720px) { .ws-text-image { flex-direction: column; } }
+
+.ws-teaser { border: 1px solid #dde1e8; border-radius: 8px; padding: 20px 24px; margin: 0 0 24px; }
+.ws-teaser h3 { margin: 0 0 8px; }
+.ws-teaser__link { color: var(--ws-accent); font-weight: 600; text-decoration: none; }
+.ws-teaser__link:hover { text-decoration: underline; }

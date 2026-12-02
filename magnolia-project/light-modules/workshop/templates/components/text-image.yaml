@@ -1,0 +1,4 @@
+title: Text and image
+templateScript: /workshop/templates/components/text-image.ftl
+renderType: freemarker
+dialog: workshop:components/text-image

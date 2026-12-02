@@ -75,7 +75,7 @@ Take a DB snapshot before an update: `aws lightsail create-relational-database-s
 
 | Path | Purpose |
 |---|---|
-| `webapp/pom.xml` | Maven overlay of `magnolia-community-webapp` 6.4.12. Add your own modules here |
+| `magnolia-project/` | Maven project: `workshop-module` (templates/components), `workshop-webapp` (WAR), local Docker Compose – see its README |
 | `Dockerfile` | Builds the WAR; Tomcat 10.1 + Java 21 runtime; PostgreSQL JDBC driver |
 | `docker/patch-webapp.sh` | Build time: Jackrabbit → JNDI PostgreSQL + `DbDataStore`; Magnolia paths under `/magnolia` |
 | `docker/ROOT.xml` | Tomcat context: `jdbc/magnolia` pool; RewriteValve |
