@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tomcat context for the Magnolia webapp.
+  ${db.url}, ${db.user}, ${db.password} are JVM system properties set by setenv.sh
+  from the container environment (DB_URL, DB_USER, DB_PASSWORD).
+-->
+<Context>
+  <!-- Rules in WEB-INF/rewrite.config, written by setenv.sh per role
+       (public: block AdminCentral for traffic coming through the load balancer) -->
+  <Valve className="org.apache.catalina.valves.rewrite.RewriteValve"/>
+  <Resource name="jdbc/magnolia"
+            auth="Container"
+            type="javax.sql.DataSource"
+            driverClassName="org.postgresql.Driver"
+            url="${db.url}"
+            username="${db.user}"
+            password="${db.password}"
+            maxTotal="40"
+            maxIdle="10"
+            minIdle="2"
+            maxWaitMillis="15000"
+            validationQuery="SELECT 1"
+            testOnBorrow="true"/>
+</Context>

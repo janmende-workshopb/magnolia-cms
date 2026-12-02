@@ -1,0 +1,9 @@
+config.env
+secrets/
+keys/
+state/
+build/
+scripts/
+webapp/target/
+.git/
+*.md
