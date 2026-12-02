@@ -2,3 +2,5 @@ title: Text and image
 templateScript: /workshop/templates/components/text-image.ftl
 renderType: freemarker
 dialog: workshop:components/text-image
+# Java model (like an AEM Sling Model): prepares headline, rich text, image URL/alt, position
+modelClass: de.huk.magnolia.workshop.models.TextImageModel

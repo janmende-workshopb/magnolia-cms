@@ -1,15 +1,13 @@
-[#-- Component "Text and image" (workshop:components/text-image) --]
-<section class="ws-text-image ws-text-image--${content.imagePosition!'right'}">
-  [#if content.image?has_content]
-    [#assign asset = damfn.getAsset(content.image)!]
-    [#if asset?has_content]
-      <figure class="ws-text-image__image">
-        <img src="${asset.link}" alt="${content.imageAlt!asset.caption!''}">
-      </figure>
-    [/#if]
+[#-- Component "Text and image" (workshop:components/text-image)
+     All values come from the Java model de.huk.magnolia.workshop.models.TextImageModel --]
+<section class="ws-text-image ${model.cssClass}">
+  [#if model.hasImage()]
+    <figure class="ws-text-image__image">
+      <img src="${model.imageUrl}" alt="${model.imageAlt?html}">
+    </figure>
   [/#if]
   <div class="ws-text-image__text">
-    [#if content.headline?has_content]<h2>${content.headline}</h2>[/#if]
-    [#if content.text?has_content]${cmsfn.decode(content).text}[/#if]
+    [#if model.hasHeadline()]<h2>${model.headline?html}</h2>[/#if]
+    [#if model.hasText()]${model.text}[/#if]
   </div>
 </section>

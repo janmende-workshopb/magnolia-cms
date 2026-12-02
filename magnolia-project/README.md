@@ -76,7 +76,7 @@ The Docker image (repository root `Dockerfile`) builds this project; the AWS scr
 | Page template | `templates/pages/<name>.yaml` + `.ftl`, dialog in `dialogs/pages/` |
 | Component | `templates/components/<name>.yaml` + `.ftl`, dialog in `dialogs/components/`; allow it in a page area (`availableComponents`) |
 | CSS / JS / images | `webresources/` → `${ctx.contextPath}/.resources/workshop/webresources/...` |
-| Java model / service | `workshop-module/src/main/java`, uncomment the Magnolia dependencies in `workshop-module/pom.xml` |
+| Java model (like an AEM Sling Model) | class extending `RenderingModelImpl` in `workshop-module/src/main/java/de/huk/magnolia/workshop/models/`, referenced with `modelClass:` in the component YAML, read in FTL as `${model.xyz}` – example: `TextImageModel` + `text-image.ftl`; deploy with `./deploy.sh` |
 | Another Magnolia module (e.g. from the CE bundle) | dependency in `workshop-webapp/pom.xml` (version comes from the BOM) |
 
 Template ids use the form `workshop:pages/home`, `workshop:components/teaser`.

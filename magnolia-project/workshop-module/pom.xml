@@ -23,8 +23,8 @@
   <name>Magnolia workshop module</name>
   <description>Page templates and components for the Magnolia workshop</description>
 
+  <!-- Magnolia APIs for the Java models; provided at runtime by the webapp (versions from magnolia-bundle-parent) -->
   <dependencies>
-    <!-- Uncomment when you add Java code (versions come from magnolia-bundle-parent):
     <dependency>
       <groupId>info.magnolia</groupId>
       <artifactId>magnolia-core</artifactId>
@@ -35,7 +35,22 @@
       <artifactId>magnolia-rendering</artifactId>
       <scope>provided</scope>
     </dependency>
-    -->
+    <dependency>
+      <groupId>info.magnolia.dam</groupId>
+      <artifactId>magnolia-dam-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>info.magnolia.dam</groupId>
+      <artifactId>magnolia-dam-templating</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>2.0.16</version>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
 
   <build>
