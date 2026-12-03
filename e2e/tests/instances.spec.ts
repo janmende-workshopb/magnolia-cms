@@ -1,12 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { AUTHOR_URL, PUBLIC_URL } from './env';
+import { AUTHOR_URL, MGNL_PASSWORD, MGNL_USER, PUBLIC_URL } from './env';
 
 // Both instances are up and serve the workshop light module (proves Magnolia + module are loaded).
 for (const [label, url] of [['author', AUTHOR_URL], ['public', PUBLIC_URL]] as const) {
-  test(`${label}: serves the workshop CSS`, async ({ request }) => {
-    const res = await request.get(`${url}/.resources/workshop/webresources/css/workshop.css`);
+  test(`${label}: serves the workshop CSS`, async ({ playwright }) => {
+    // the author requires a login for everything, so send credentials (harmless on the public)
+    const api = await playwright.request.newContext({
+      httpCredentials: { username: MGNL_USER, password: MGNL_PASSWORD, send: 'always' },
+    });
+    const res = await api.get(`${url}/.resources/workshop/webresources/css/workshop.css`);
     expect(res.status()).toBe(200);
     expect(await res.text()).toContain('.ws-text-image');
+    await api.dispose();
   });
 }
 
