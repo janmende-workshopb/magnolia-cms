@@ -1,0 +1,90 @@
+label: Vorteilsbereich
+form:
+  properties:
+    # ---- Tab "Inhalt": three bullets (AEM: fieldsets bullet1..3, flat property names) ----
+    headline1:
+      label: Bullet 1 – Headline
+      $type: textField
+      i18n: true
+    text1:
+      label: Bullet 1 – Text
+      $type: textField
+      i18n: true
+    headline2:
+      label: Bullet 2 – Headline
+      $type: textField
+      i18n: true
+    text2:
+      label: Bullet 2 – Text
+      $type: textField
+      i18n: true
+    headline3:
+      label: Bullet 3 – Headline
+      $type: textField
+      i18n: true
+    text3:
+      label: Bullet 3 – Text
+      $type: textField
+      i18n: true
+
+    # ---- Tab "Sticker" ----
+    image:
+      label: Bild
+      $type: damLinkField
+      description: >-
+        Bildformate beachten: Hochformat minimale Breite von 300px; Querformat minimale Breite von 420px;
+        Zwei nebeneinander minimale Breite von 632px
+    imageAlt:
+      label: Alternativtext
+      $type: textField
+      i18n: true
+      description: Leer = Bildunterschrift bzw. Titel des Assets
+    imageDecorative:
+      label: Dekoratives Bild (role="presentation", kein Alternativtext)
+      $type: checkBoxField
+      buttonLabel: dekorativ
+    variant:
+      label: Variante
+      $type: comboBoxField
+      defaultValue: S
+      datasource:
+        $type: optionListDatasource
+        options:
+          - name: s
+            value: S
+            label: Hochformat
+          - name: m
+            value: M
+            label: Querformat
+          - name: l
+            value: L
+            label: Zwei nebeneinander
+
+    # ---- Tab "Personalisierung" (AEM include anchor: only the mbox id) ----
+    mboxId:
+      label: Mbox-ID (Adobe Target)
+      $type: textField
+
+  layout:
+    $type: tabbedLayout
+    tabs:
+      inhalt:
+        label: Inhalt
+        fields:
+          - name: headline1
+          - name: text1
+          - name: headline2
+          - name: text2
+          - name: headline3
+          - name: text3
+      sticker:
+        label: Sticker
+        fields:
+          - name: image
+          - name: imageAlt
+          - name: imageDecorative
+          - name: variant
+      personalisierung:
+        label: Personalisierung
+        fields:
+          - name: mboxId

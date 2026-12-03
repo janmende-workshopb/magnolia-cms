@@ -11,17 +11,22 @@
 <link rel="stylesheet" href="https://static.c.huk.de/shield/css-framework/1.18/css/all.css" />
 <link rel="stylesheet" href="https://static.c.huk.de/shield/themes/1.18/hukde/theme.css" />
   <link rel="stylesheet" href="${ctx.contextPath}/.resources/workshop/webresources/css/workshop.css">
+    <script src="https://static.c.huk.de/core/smartcomponents/header/5/smart-components.esm.js" type="module"></script>
   [#-- Workshop only: icon font for the <s-icon> fallback. With the HUK Shield design system loaded,
        <s-icon> renders the icon itself and this font is not needed. --]
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
   [@cms.page /]
 </head>
 <body>
-  <header class="ws-header">
-    <div class="ws-container">
-      <h1>${content.title!content.@name}</h1>
-    </div>
-  </header>
+
+<smc-header-hukde
+        hide-vm-search="true"
+        hide-phone-number="true"
+        display-settings='{"showSearch": false, "showMetaNavigation": false, "logoSettings": {"url": "/"}}'>
+
+
+</smc-header-hukde>
+
 
   <main class="ws-container">
     [@cms.area name="main" /]

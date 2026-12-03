@@ -1,0 +1,7 @@
+title: Vorteilsbereich
+description: Bis zu drei Vorteile mit Schild-Bullet und optionalem Sticker-Bild (Port der AEM-Komponente Vorteilsbereich v3)
+templateScript: /workshop/templates/components/vorteilsbereich.ftl
+renderType: freemarker
+dialog: workshop:components/vorteilsbereich
+# Java model (port of the AEM Sling Model VorteilsbereichModel)
+modelClass: de.huk.magnolia.workshop.models.VorteilsbereichModel

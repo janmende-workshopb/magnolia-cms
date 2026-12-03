@@ -44,14 +44,14 @@ form:
             value: ''
             label: keine
           - name: info
-            value: 's:bg-info-subtle'
-            label: Info
+            value: 's:bg'
+            label: Weiß
           - name: warning
-            value: 's:bg-warning-subtle'
-            label: Warnung
+            value: 's:bg-accent'
+            label: accent
           - name: success
-            value: 's:bg-success-subtle'
-            label: Erfolg
+            value: 's:bg-neutral-200'
+            label: bg-neutral-200
     backgroundColor:
       label: Hintergrundfarbe Box
       $type: comboBoxField
@@ -61,12 +61,12 @@ form:
           - name: none
             value: ''
             label: keine
-          - name: neutral
-            value: 's:bg-neutral-subtle'
-            label: Neutral
           - name: info
-            value: 's:bg-info-subtle'
-            label: Info
+            value: 's:bg'
+            label: Weiß
           - name: warning
-            value: 's:bg-warning-subtle'
-            label: Warnung
+            value: 's:bg-accent'
+            label: accent
+          - name: success
+            value: 's:bg-neutral-200'
+            label: bg-neutral-200

@@ -14,3 +14,5 @@ areas:
         id: workshop:components/teaser
       hinweis:
         id: workshop:components/hinweis
+      vorteilsbereich:
+        id: workshop:components/vorteilsbereich
