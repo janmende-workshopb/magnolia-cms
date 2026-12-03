@@ -20,3 +20,41 @@ main.ws-container { padding-top: 32px; padding-bottom: 48px; }
 .ws-teaser h3 { margin: 0 0 8px; }
 .ws-teaser__link { color: var(--ws-accent); font-weight: 600; text-decoration: none; }
 .ws-teaser__link:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------
+   Hinweis: fallback for the HUK Shield utility classes ("s:...") and <s-icon>,
+   so the component looks right in the workshop without Shield.
+   With Shield loaded, Shield's own classes win (remove this block then).
+   --------------------------------------------------------------------------- */
+.s\:d-flex { display: flex; }
+.s\:flex-col { flex-direction: column; }
+.s\:items-start { align-items: flex-start; }
+.s\:items-center { align-items: center; }
+.s\:justify-start { justify-content: flex-start; }
+.s\:justify-center { justify-content: center; }
+.s\:gap-3 { gap: 12px; }
+.s\:gap-6 { gap: 24px; }
+.s\:p-2 { padding: 8px; }
+.s\:p-6 { padding: 24px; }
+.s\:border-radius-lg { border-radius: 12px; }
+.s\:border-radius-full { border-radius: 9999px; }
+.s\:line-height-lg { line-height: 1.75; }
+.s\:prose > :first-child { margin-top: 0; }
+.s\:prose > :last-child { margin-bottom: 0; }
+.s\:bg-neutral-subtle { background: #f2f4f7; }
+.s\:bg-info-subtle { background: #e6f1fb; }
+.s\:bg-warning-subtle { background: #fdf3dc; }
+.s\:bg-success-subtle { background: #e7f4ee; }
+div[class~="s:d-flex"] { margin: 0 0 24px; }
+div[class~="s:d-flex"] h5 { margin: 0; font-size: 1.1rem; }
+
+s-icon { display: inline-flex; line-height: 1; }
+.ws-icon-fallback {
+  font-family: "Material Symbols Outlined"; font-size: 28px; font-weight: normal; font-style: normal;
+  line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
+  -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0;
+}
+.ws-icon-fallback--filled { font-variation-settings: "FILL" 1; }
+
+.ws-edit-placeholder { padding: 16px; border: 1px dashed #b4b2a9; color: #5f5e5a; border-radius: 8px; margin: 0 0 24px; }

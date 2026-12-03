@@ -12,3 +12,5 @@ areas:
         id: workshop:components/text-image
       teaser:
         id: workshop:components/teaser
+      hinweis:
+        id: workshop:components/hinweis

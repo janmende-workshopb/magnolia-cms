@@ -7,6 +7,9 @@
   <title>${content.title!content.@name}</title>
   [#if content.description?has_content]<meta name="description" content="${content.description}">[/#if]
   <link rel="stylesheet" href="${ctx.contextPath}/.resources/workshop/webresources/css/workshop.css">
+  [#-- Workshop only: icon font for the <s-icon> fallback. With the HUK Shield design system loaded,
+       <s-icon> renders the icon itself and this font is not needed. --]
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
   [@cms.page /]
 </head>
 <body>

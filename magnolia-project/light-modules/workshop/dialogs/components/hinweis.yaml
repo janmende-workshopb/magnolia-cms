@@ -1,0 +1,72 @@
+label: Hinweis
+form:
+  properties:
+    icon:
+      label: Icon
+      $type: comboBoxField
+      # stored as JSON like in AEM: {"iconName": ..., "iconVariant": ...}
+      defaultValue: '{"iconName":"report","iconVariant":"outlined"}'
+      datasource:
+        $type: optionListDatasource
+        options:
+          - name: report
+            value: '{"iconName":"report","iconVariant":"outlined"}'
+            label: Hinweis (report)
+          - name: info
+            value: '{"iconName":"info","iconVariant":"outlined"}'
+            label: Information (info)
+          - name: warning
+            value: '{"iconName":"warning","iconVariant":"outlined"}'
+            label: Warnung (warning)
+          - name: check_circle
+            value: '{"iconName":"check_circle","iconVariant":"outlined"}'
+            label: Erfolg (check_circle)
+          - name: lightbulb
+            value: '{"iconName":"lightbulb","iconVariant":"filled"}'
+            label: Tipp (lightbulb, gefüllt)
+    title:
+      label: Titel (optional)
+      $type: textField
+      i18n: true
+    text:
+      label: Text
+      $type: richTextField
+      i18n: true
+      required: true
+    iconBackgroundColor:
+      label: Hintergrundfarbe Icon
+      $type: comboBoxField
+      # Shield utility classes - adjust the values to the classes your Shield version provides
+      datasource:
+        $type: optionListDatasource
+        options:
+          - name: none
+            value: ''
+            label: keine
+          - name: info
+            value: 's:bg-info-subtle'
+            label: Info
+          - name: warning
+            value: 's:bg-warning-subtle'
+            label: Warnung
+          - name: success
+            value: 's:bg-success-subtle'
+            label: Erfolg
+    backgroundColor:
+      label: Hintergrundfarbe Box
+      $type: comboBoxField
+      datasource:
+        $type: optionListDatasource
+        options:
+          - name: none
+            value: ''
+            label: keine
+          - name: neutral
+            value: 's:bg-neutral-subtle'
+            label: Neutral
+          - name: info
+            value: 's:bg-info-subtle'
+            label: Info
+          - name: warning
+            value: 's:bg-warning-subtle'
+            label: Warnung

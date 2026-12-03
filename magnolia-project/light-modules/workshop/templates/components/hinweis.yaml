@@ -1,0 +1,7 @@
+title: Hinweis
+description: Hinweisbox mit Icon, optionalem Titel und Text (Port der AEM-Komponente Hinweis v3)
+templateScript: /workshop/templates/components/hinweis.ftl
+renderType: freemarker
+dialog: workshop:components/hinweis
+# Java model (port of the AEM Sling Model HinweisModel)
+modelClass: de.huk.magnolia.workshop.models.HinweisModel
