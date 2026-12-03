@@ -51,16 +51,20 @@ export async function createTestPageWithComponents(
   components: TestComponent[],
 ) {
   await deleteTestPage(api, name);
-  await putNode(api, '', { name, type: 'mgnl:page', properties: props([
-    { name: 'mgnl:template', value: 'workshop:pages/home' },
-    { name: 'title', value: title },
-  ]) });
+  await putNode(api, '', {
+    name, type: 'mgnl:page', properties: props([
+      { name: 'mgnl:template', value: 'workshop:pages/home' },
+      { name: 'title', value: title },
+    ])
+  });
   await putNode(api, `/${name}`, { name: 'main', type: 'mgnl:area', properties: [] });
   for (const [i, c] of components.entries()) {
-    await putNode(api, `/${name}/main`, { name: String(i), type: 'mgnl:component', properties: props([
-      { name: 'mgnl:template', value: c.template },
-      ...c.props,
-    ]) });
+    await putNode(api, `/${name}/main`, {
+      name: String(i), type: 'mgnl:component', properties: props([
+        { name: 'mgnl:template', value: c.template },
+        ...c.props,
+      ])
+    });
   }
 }
 
@@ -76,7 +80,10 @@ async function putNode(
 }
 
 export async function deleteTestPage(api: APIRequestContext, name: string) {
-  await api.delete(`/.rest/nodes/v1/website/${name}`); // 404 when it does not exist - fine
+  // DELETE has no response body: with the client-wide "Accept: application/json" the endpoint answers
+  // 406 and nothing is deleted, so Accept is overridden here. 404 (page missing) is fine.
+  const res = await api.delete(`/.rest/nodes/v1/website/${name}`, { headers: { Accept: '*/*' } });
+  expect([200, 204, 404], `delete ${name} via REST: ${res.status()} ${await res.text()}`).toContain(res.status());
 }
 
 /** Fails if Magnolia rendered a FreeMarker or rendering error into the page. */

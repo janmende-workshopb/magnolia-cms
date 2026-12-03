@@ -3,6 +3,8 @@
 #
 # Required env:  MGNL_ROLE (author|public), DB_URL, DB_USER, DB_PASSWORD
 # Optional env:  HEAP (default 4g), MGNL_KEY_LOCATION (publishing key pair file),
+#                MGNL_SUPERUSER_PASSWORD (Magnolia 6.4 has no default superuser password; without it the
+#                instance shows the interactive setup form and answers 503 until someone fills it in),
 #                RECEIVERS (author only), e.g.
 #                RECEIVERS="public1=http://172.26.1.10:8080,public2=http://172.26.2.20:8080"
 
@@ -57,10 +59,16 @@ fi
 # remove the light-module decoration written by older versions of this script (ignored by 6.3+)
 rm -rf "$MGNL_HOME/light-modules/lightsail-config" 2>/dev/null || true
 
+# --- superuser bootstrap: password from the environment (no interactive setup form needed) ---
+SUPERUSER_OPTS=""
+if [ -n "${MGNL_SUPERUSER_PASSWORD:-}" ]; then
+  SUPERUSER_OPTS="-Dmagnolia.superuser.bootstrap.password=$MGNL_SUPERUSER_PASSWORD"
+fi
+
 CATALINA_OPTS="$CATALINA_OPTS \
  -Xms$HEAP -Xmx$HEAP -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError \
  -Djava.awt.headless=true -Dfile.encoding=UTF-8 \
  -Dmagnolia.bootstrap.authorInstance=$IS_AUTHOR \
  -Ddb.url=$DB_URL -Ddb.user=$DB_USER -Ddb.password=$DB_PASSWORD \
- $RECEIVER_OPTS"
+ $RECEIVER_OPTS $SUPERUSER_OPTS"
 export CATALINA_OPTS

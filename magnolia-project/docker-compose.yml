@@ -32,9 +32,10 @@ services:
       dockerfile: Dockerfile
     image: magnolia-workshop:dev
     depends_on:
-      db: {condition: service_healthy}
+      db: { condition: service_healthy }
     environment:
       MGNL_ROLE: author
+      MGNL_SUPERUSER_PASSWORD: superuser # local development only
       HEAP: 1536m
       DB_URL: jdbc:postgresql://db:5432/mgnl_author
       DB_USER: mgnl
@@ -54,10 +55,11 @@ services:
   public:
     image: magnolia-workshop:dev
     depends_on:
-      db: {condition: service_healthy}
-      author: {condition: service_started}
+      db: { condition: service_healthy }
+      author: { condition: service_started }
     environment:
       MGNL_ROLE: public
+      MGNL_SUPERUSER_PASSWORD: superuser # local development only
       HEAP: 1024m
       DB_URL: jdbc:postgresql://db:5432/mgnl_public
       DB_USER: mgnl
