@@ -6,5 +6,9 @@
 #   docker compose logs -f author     # follow the author start (first start 5-15 min)
 #   docker compose down               # stop, keep content
 #   docker compose down -v            # stop and delete all local content
+# Same project name as magnolia-project/docker-compose.yml -> same containers and data volumes,
+# no matter from which folder you run docker compose.
+name: magnolia-workshop
+
 include:
   - magnolia-project/docker-compose.yml
