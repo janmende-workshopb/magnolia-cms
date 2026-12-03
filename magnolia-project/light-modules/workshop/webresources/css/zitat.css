@@ -1,0 +1,25 @@
+/* Zitat v3 - approximation of the AEM clientlib "hukde.zitat.v3" (replace with the original CSS). */
+
+/* Sprechblase: triangle bottom right, colour from the model (polygonColor) */
+.c_zitat_v3 .sprechblase-polygon {
+  bottom: -30px;
+  right: 48px;
+}
+
+/* Expertentipp: person column + text, link below the text */
+.c_zitat_v3 .zitat-container:not(.s\:flex-col) {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .c_zitat_v3 .zitat-container:not(.s\:flex-col) {
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+      "person text"
+      "person link";
+  }
+  .c_zitat_v3 .zitat-container__person { grid-area: person; }
+  .c_zitat_v3 .zitat-container__text { grid-area: text; }
+  .c_zitat_v3 .zitat-container__link { grid-area: link; }
+}
+.c_zitat_v3 .zitat-container__link { text-decoration: underline; }

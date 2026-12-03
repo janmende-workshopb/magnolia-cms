@@ -1,0 +1,115 @@
+label: Zitat
+form:
+  properties:
+    # ---- Tab "Inhalt" ----
+    headline:
+      label: Headline
+      $type: textField
+      i18n: true
+      description: Nur bei Variante Expertentipp sichtbar
+    zitat:
+      label: Zitat
+      $type: textField
+      rows: 4
+      i18n: true
+      required: true
+    linkPage:
+      label: Link – Seite
+      $type: pageLinkField
+      description: Zieladresse, auf die der Link verweisen soll (interne Seite)
+    linkUrl:
+      label: Link – externe URL
+      $type: textField
+      description: Alternativ zu "Link – Seite", z. B. https://www.huk.de
+    linkText:
+      label: Link – Text
+      $type: textField
+      i18n: true
+    linkNewWindow:
+      label: Link – in neuem Fenster öffnen
+      $type: checkBoxField
+      buttonLabel: neues Fenster
+    linkWhiteOnDark:
+      label: Link – weiß auf dunklem Hintergrund
+      $type: checkBoxField
+      buttonLabel: weiß
+
+    # ---- Tab "Autor" ----
+    authorName:
+      label: Name
+      $type: textField
+      i18n: true
+      required: true
+    authorPosition:
+      label: Position
+      $type: textField
+      i18n: true
+      required: true
+    image:
+      label: Bild (200x200px für Sprechblase, 320x320px für Expertentipp)
+      $type: damLinkField
+    imageAlt:
+      label: Alternativtext
+      $type: textField
+      i18n: true
+
+    # ---- Tab "Aussehen" ----
+    background:
+      label: Hintergrundfarbe
+      $type: comboBoxField
+      # stored as JSON like in AEM: {backgroundColor: <Shield class>, polygonColor: <CSS colour>}
+      defaultValue: '{backgroundColor:"s:bg-neutral-subdued", polygonColor:"var(--color-background-neutral-subdued)"}'
+      datasource:
+        $type: optionListDatasource
+        options:
+          - name: white
+            value: '{backgroundColor:"s:bg", polygonColor:"#FFFFFF"}'
+            label: Weiß
+          - name: gelb
+            value: '{backgroundColor:"s:bg-accent", polygonColor:"var(--color-background-accent)"}'
+            label: Gelb
+          - name: himmelblau
+            value: '{backgroundColor:"s:bg-neutral-subdued", polygonColor:"var(--color-background-neutral-subdued)"}'
+            label: Himmelblau
+          - name: nachtblau
+            value: '{backgroundColor:"s:bg-dark", polygonColor:"var(--color-background-dark)"}'
+            label: Nachtblau
+    variant:
+      label: Variante
+      $type: comboBoxField
+      defaultValue: SPRECHBLASE
+      datasource:
+        $type: optionListDatasource
+        options:
+          - name: sprechblase
+            value: SPRECHBLASE
+            label: Sprechblase
+          - name: expertentipp
+            value: EXPERTEN_TIPP
+            label: Expertentipp
+
+  layout:
+    $type: tabbedLayout
+    tabs:
+      inhalt:
+        label: Inhalt
+        fields:
+          - name: headline
+          - name: zitat
+          - name: linkPage
+          - name: linkUrl
+          - name: linkText
+          - name: linkNewWindow
+          - name: linkWhiteOnDark
+      autor:
+        label: Autor
+        fields:
+          - name: authorName
+          - name: authorPosition
+          - name: image
+          - name: imageAlt
+      aussehen:
+        label: Aussehen
+        fields:
+          - name: background
+          - name: variant

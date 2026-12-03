@@ -16,3 +16,5 @@ areas:
         id: workshop:components/hinweis
       vorteilsbereich:
         id: workshop:components/vorteilsbereich
+      zitat:
+        id: workshop:components/zitat

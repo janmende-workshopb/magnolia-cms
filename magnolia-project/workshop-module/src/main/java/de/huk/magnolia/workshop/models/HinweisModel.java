@@ -7,9 +7,6 @@ import info.magnolia.rendering.model.RenderingModel;
 import info.magnolia.rendering.model.RenderingModelImpl;
 import info.magnolia.rendering.template.RenderableDefinition;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 import javax.jcr.Node;
 
 import org.slf4j.Logger;
@@ -117,11 +114,7 @@ public class HinweisModel extends RenderingModelImpl<RenderableDefinition> {
      * and the lenient form of the AEM default ({iconName:"report"}), like Gson did.
      */
     static String jsonValue(String json, String key) {
-        if (json == null) {
-            return null;
-        }
-        Matcher m = Pattern.compile("[{,]\\s*\"?" + Pattern.quote(key) + "\"?\\s*:\\s*\"([^\"]*)\"").matcher(json);
-        return m.find() ? m.group(1).trim() : null;
+        return LenientJson.value(json, key);
     }
 
     private static String resolveLinks(String richText) {

@@ -1,0 +1,7 @@
+title: Zitat
+description: Zitat als Sprechblase oder Expertentipp mit Autor, Bild und Link (Port der AEM-Komponente Zitat v3)
+templateScript: /workshop/templates/components/zitat.ftl
+renderType: freemarker
+dialog: workshop:components/zitat
+# Java model (port of the AEM Sling Model ZitatModel)
+modelClass: de.huk.magnolia.workshop.models.ZitatModel
