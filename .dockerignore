@@ -12,3 +12,6 @@ ecs/
 .git/
 *.md
 magnolia-project/deploy/
+e2e/
+ci/
+.github/

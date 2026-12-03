@@ -92,3 +92,9 @@ These rest on Magnolia/Lightsail behaviour I could not test from here. The scrip
 3. **Publishing keys.** `55-publishing-keys.sh` copies the author's key-pair file to the publics. If publishing is rejected, follow the "Publishing keys" page of the Magnolia 6.4 docs.
 4. **Health check.** `/health/` only proves Tomcat is up, not Magnolia. A public that is still starting can briefly get traffic.
 5. **Private traffic.** Lightsail firewalls only filter public IPs. Publishing (author → public:8080) and LB → public:8080 use private IPs, so no ports are opened for them.
+
+## E2E tests (Playwright)
+
+`e2e/` holds Playwright tests for the local author + public (see `e2e/README.md`):
+`cd e2e && npm install && npx playwright install chromium && npm run wait && npm test`.
+CI: `ci/e2e.yml` is the GitHub Actions workflow - move it to `.github/workflows/e2e.yml` to activate it.
