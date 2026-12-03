@@ -24,12 +24,14 @@ function props(list: Prop[]) {
   return list.map((p) => ({ name: p.name, type: 'String', multiple: false, values: [p.value] }));
 }
 
+export type TestComponent = { template: string; props: Prop[] };
+
 /**
  * Creates (or replaces) a page in the "website" workspace via the Nodes REST endpoint:
  *   /<name>  (template workshop:pages/home)
  *     main   (area)
  *       0    (component <componentTemplate> with the given properties)
- * The endpoint creates one node per request (no nested "nodes"), so this takes three calls.
+ * The endpoint creates one node per request (no nested "nodes"), so this takes several calls.
  */
 export async function createTestPage(
   api: APIRequestContext,
@@ -38,16 +40,28 @@ export async function createTestPage(
   componentTemplate: string,
   componentProps: Prop[],
 ) {
+  await createTestPageWithComponents(api, name, title, [{ template: componentTemplate, props: componentProps }]);
+}
+
+/** Same as createTestPage, with several components in "main" (named 0, 1, 2, ... in this order). */
+export async function createTestPageWithComponents(
+  api: APIRequestContext,
+  name: string,
+  title: string,
+  components: TestComponent[],
+) {
   await deleteTestPage(api, name);
   await putNode(api, '', { name, type: 'mgnl:page', properties: props([
     { name: 'mgnl:template', value: 'workshop:pages/home' },
     { name: 'title', value: title },
   ]) });
   await putNode(api, `/${name}`, { name: 'main', type: 'mgnl:area', properties: [] });
-  await putNode(api, `/${name}/main`, { name: '0', type: 'mgnl:component', properties: props([
-    { name: 'mgnl:template', value: componentTemplate },
-    ...componentProps,
-  ]) });
+  for (const [i, c] of components.entries()) {
+    await putNode(api, `/${name}/main`, { name: String(i), type: 'mgnl:component', properties: props([
+      { name: 'mgnl:template', value: c.template },
+      ...c.props,
+    ]) });
+  }
 }
 
 /** PUT /.rest/nodes/v1/website<parentPath> creates one child node. */
