@@ -8,7 +8,9 @@
     <div class="s:p-2 s:d-flex s:justify-center s:items-center s:border-radius-full s:text ${model.iconBackgroundColor}">
         <s-icon name="${model.iconName}"
                 size="lg"
-                variant="${model.iconVariant}"><span class="ws-icon-fallback ws-icon-fallback--${model.iconVariant}" aria-hidden="true">${model.iconName}</span></s-icon>
+                variant="${model.iconVariant}">
+
+        </s-icon>
     </div>
     <div class="s:d-flex s:flex-col s:gap-3">
         [#if model.hasTitle()]<h5>${model.title}</h5>[/#if]
