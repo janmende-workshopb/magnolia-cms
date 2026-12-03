@@ -41,11 +41,17 @@ test.describe('Text and image component (Java model)', () => {
     await expect(section.locator('img')).toHaveCount(0);
   });
 
-  test('page template renders title and stylesheet', async ({ page }) => {
+  test('page template: title, HUK header, Shield and workshop styles, main area', async ({ page }) => {
     await login(page);
     await page.goto(`/${PAGE}.html`);
     await expect(page).toHaveTitle('E2E text and image');
-    await expect(page.locator('header.ws-header h1')).toHaveText('E2E text and image');
+    // HUK smart header web component
+    await expect(page.locator('smc-header-hukde')).toHaveCount(1);
+    // Shield design system (CSS framework + theme) and the workshop stylesheet
+    await expect(page.locator('link[rel="stylesheet"][href*="/shield/css-framework/"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="stylesheet"][href*="/shield/themes/"]')).toHaveCount(1);
     await expect(page.locator('link[rel="stylesheet"][href*="/.resources/workshop/"]')).toHaveCount(1);
+    // main area with the component
+    await expect(page.locator('main section.ws-text-image')).toHaveCount(1);
   });
 });
