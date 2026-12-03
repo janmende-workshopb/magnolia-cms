@@ -9,7 +9,7 @@ for (const [label, url] of [['author', AUTHOR_URL], ['public', PUBLIC_URL]] as c
       httpCredentials: { username: MGNL_USER, password: MGNL_PASSWORD, send: 'always' },
     });
     const res = await api.get(`${url}/.resources/workshop/webresources/css/workshop.css`);
-    expect(res.status()).toBe(200);
+    expect(res.status(), 'HTTP status (503 = Magnolia still starting)').toBe(200);
     expect(await res.text()).toContain('.ws-text-image');
     await api.dispose();
   });

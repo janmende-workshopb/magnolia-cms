@@ -29,6 +29,7 @@ function props(list: Prop[]) {
  *   /<name>  (template workshop:pages/home)
  *     main   (area)
  *       0    (component <componentTemplate> with the given properties)
+ * The endpoint creates one node per request (no nested "nodes"), so this takes three calls.
  */
 export async function createTestPage(
   api: APIRequestContext,
@@ -38,34 +39,26 @@ export async function createTestPage(
   componentProps: Prop[],
 ) {
   await deleteTestPage(api, name);
-  const body = {
-    name,
-    type: 'mgnl:page',
-    path: `/${name}`,
-    properties: props([
-      { name: 'mgnl:template', value: 'workshop:pages/home' },
-      { name: 'title', value: title },
-    ]),
-    nodes: [
-      {
-        name: 'main',
-        type: 'mgnl:area',
-        path: `/${name}/main`,
-        properties: [],
-        nodes: [
-          {
-            name: '0',
-            type: 'mgnl:component',
-            path: `/${name}/main/0`,
-            properties: props([{ name: 'mgnl:template', value: componentTemplate }, ...componentProps]),
-            nodes: [],
-          },
-        ],
-      },
-    ],
-  };
-  const res = await api.put('/.rest/nodes/v1/website/', { data: body });
-  expect(res.status(), `create page via REST: ${await res.text()}`).toBeLessThan(300);
+  await putNode(api, '', { name, type: 'mgnl:page', properties: props([
+    { name: 'mgnl:template', value: 'workshop:pages/home' },
+    { name: 'title', value: title },
+  ]) });
+  await putNode(api, `/${name}`, { name: 'main', type: 'mgnl:area', properties: [] });
+  await putNode(api, `/${name}/main`, { name: '0', type: 'mgnl:component', properties: props([
+    { name: 'mgnl:template', value: componentTemplate },
+    ...componentProps,
+  ]) });
+}
+
+/** PUT /.rest/nodes/v1/website<parentPath> creates one child node. */
+async function putNode(
+  api: APIRequestContext,
+  parentPath: string,
+  node: { name: string; type: string; properties: ReturnType<typeof props> },
+) {
+  const path = `${parentPath}/${node.name}`;
+  const res = await api.put(`/.rest/nodes/v1/website${parentPath}`, { data: { ...node, path } });
+  expect(res.status(), `create ${path} via REST: ${await res.text()}`).toBeLessThan(300);
 }
 
 export async function deleteTestPage(api: APIRequestContext, name: string) {
