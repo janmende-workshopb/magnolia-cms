@@ -22,7 +22,7 @@
 <smc-header-hukde
         hide-vm-search="true"
         hide-phone-number="true"
-        navigation-data-url="https://www.huk.de/hukinfo/navi.header.json"
+        navigation-data-url="/dam/navi.json"
         use-navigation-data="true"
         display-settings='{"showSearch": false, "showMetaNavigation": false,  "logoSettings": {"url": "/"}}'>
 

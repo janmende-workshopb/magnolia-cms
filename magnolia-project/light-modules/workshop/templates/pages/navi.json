@@ -1,0 +1,574 @@
+{
+  "items": [
+    {
+      "href": "/fahrzeuge.html",
+      "label": "Auto \u0026 Mobilität",
+      "items": [
+        {
+          "href": "/fahrzeuge/kfz-versicherung.html",
+          "label": "Kfz-Versicherung",
+          "icon": "/content/dam/hukde/icons/navi/auto.svg",
+          "items": [
+            {
+              "href": "/fahrzeuge/kfz-versicherung/autoversicherung.html",
+              "label": "Auto\u0026shy;versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/telematik-plus.html",
+              "label": "Telematik Plus"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/leasingversicherung.html",
+              "label": "Leasing\u0026shy;versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/autoversicherung-fahranfaenger.html",
+              "label": "Fahranfänger-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/oldtimer-youngtimer.html",
+              "label": "Oldtimer\u0026nbsp;\u0026amp; Youngtimer"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/lieferwagen-versicherung.html",
+              "label": "Lieferwagen-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung.html",
+              "label": "\u0026Uuml;bersicht Kfz-Versicherung",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/fahrzeuge/e-fahrzeuge.html",
+          "label": "E-Fahrzeuge",
+          "icon": "/content/dam/hukde/icons/navi/e-auto.svg",
+          "items": [
+            {
+              "href": "/fahrzeuge/kfz-versicherung/elektroautos.html",
+              "label": "Elektroautos"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/elektro-kleinstfahrzeuge.html",
+              "label": "E-Scooter-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/s-pedelec-versicherung.html",
+              "label": "S-Pedelec-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/e-fahrzeuge.html",
+              "label": "\u0026Uuml;bersicht E-Fahrzeuge",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/fahrzeuge/ratgeber/kraftrad.html",
+          "label": "Kraftrad",
+          "icon": "/content/dam/hukde/icons/navi/zweirad.svg",
+          "items": [
+            {
+              "href": "/fahrzeuge/kfz-versicherung/mopedversicherung.html",
+              "label": "Moped\u0026shy;versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/elektro-kleinstfahrzeuge.html",
+              "label": "E-Scooter-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/leichtkraftrad-versicherung.html",
+              "label": "Leicht\u0026shy;kraftrad-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/motorradversicherung.html",
+              "label": "Motorrad-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/quad-versicherung.html",
+              "label": "Quad-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/ratgeber/kraftrad.html",
+              "label": "\u0026Uuml;bersicht Zweir\u0026auml;der\u0026nbsp;\u0026amp; Quads",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/fahrzeuge/zusatzschutz.html",
+          "label": "Zusatzschutz",
+          "icon": "/content/dam/hukde/icons/navi/kfz-zusatz.svg",
+          "items": [
+            {
+              "href": "/fahrzeuge/kfz-versicherung/kfz-schutzbrief.html",
+              "label": "Kfz-Schutzbrief"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/fahrerschutz.html",
+              "label": "Fahrerschutz\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/rechtsschutzversicherung/verkehrsrechtsschutz.html",
+              "label": "Verkehrsrechtsschutz"
+            },
+            {
+              "href": "/fahrzeuge/zusatzschutz.html",
+              "label": "\u0026Uuml;bersicht Zusatzschutz",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/fahrzeuge/ratgeber/camper.html",
+          "label": "Wohnmobil oder Wohnwagen?",
+          "icon": "/content/dam/hukde/icons/navi/camper.svg",
+          "items": [
+            {
+              "href": "/fahrzeuge/kfz-versicherung/wohnmobilversicherung.html",
+              "label": "Wohnmobil-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/wohnwagenversicherung.html",
+              "label": "Wohnwagen-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/kfz-versicherung/anhaenger-versicherung.html",
+              "label": "Anhänger-Versicherung"
+            },
+            {
+              "href": "/fahrzeuge/ratgeber/camper.html",
+              "label": "\u0026Uuml;bersicht Wohnmobil\u0026nbsp;\u0026amp; Anh\u0026auml;nger",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/fahrzeuge/mobilitaet.html",
+          "label": "Mobilität",
+          "icon": "/content/dam/hukde/icons/navi/mobilitaet.svg",
+          "items": [
+            {
+              "href": "/fahrzeuge/mobilitaet/autoservice.html",
+              "label": "Autoservice"
+            },
+            {
+              "href": "/fahrzeuge/mobilitaet/autowelt.html",
+              "label": "Autoankauf\u0026nbsp;\u0026amp; Verkauf"
+            },
+            {
+              "href": "/fahrzeuge/ratgeber/elektroautos/co2-zertifikat-verkaufen.html",
+              "label": "THG-Pr\u0026auml;mie"
+            },
+            {
+              "href": "/fahrzeuge/mobilitaet/zulassungsservice.html",
+              "label": "Zulassungsservice"
+            },
+            {
+              "href": "/fahrzeuge/mobilitaet/wunschkennzeichen.html",
+              "label": "Kennzeichenservice"
+            },
+            {
+              "href": "/fahrzeuge/mobilitaet.html",
+              "label": "\u0026Uuml;bersicht Mobilit\u0026auml;t",
+              "hideOnDesktop": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "href": "/haus-haftung-recht.html",
+      "label": "Haus, Haftung \u0026 Recht",
+      "items": [
+        {
+          "href": "/haus-haftung-recht/haus-wohnung.html",
+          "label": "Haus\u0026nbsp;\u0026amp; Wohnung",
+          "icon": "/content/dam/hukde/icons/navi/haus.svg",
+          "items": [
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/hausratversicherung.html",
+              "label": "Hausrat\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/wohngebaeudeversicherung.html",
+              "label": "Wohn\u0026shy;gebäude\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/glasversicherung.html",
+              "label": "Glas\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/elementarschadenversicherung.html",
+              "label": "Elementar\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung.html",
+              "label": "\u0026Uuml;bersicht Haus\u0026nbsp;\u0026amp; Wohnung",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/haus-haftung-recht/haftpflichtversicherung.html",
+          "label": "Haft\u0026shy;pflicht\u0026shy;versicherung",
+          "icon": "/content/dam/hukde/icons/navi/haftpflicht.svg",
+          "items": [
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/private-haftpflichtversicherung.html",
+              "label": "Private Haft\u0026shy;pflicht\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/familienhaftpflichtversicherung.html",
+              "label": "Familien\u0026shy;haftpflicht"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/haus-und-grundbesitzerhaftpflicht.html",
+              "label": "Haus-\u0026nbsp;\u0026amp; Grundbesitzer\u0026shy;haftpflicht"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/amts-und-vermoegensschadenhaftpflicht.html",
+              "label": "Dienst\u0026shy;haftpflicht\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung.html",
+              "label": "\u0026Uuml;bersicht Haftpflicht",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/haus-haftung-recht/rechtsschutzversicherung.html",
+          "label": "Rechts\u0026shy;schutz\u0026shy;versicherung",
+          "icon": "/content/dam/hukde/icons/navi/rechtsschutz.svg",
+          "items": [
+            {
+              "href": "/haus-haftung-recht/rechtsschutzversicherung/verkehrsrechtsschutz.html",
+              "label": "Verkehrsrechtsschutz"
+            },
+            {
+              "href": "/haus-haftung-recht/rechtsschutzversicherung/privat-berufs-verkehrsrechtsschutz.html",
+              "label": "Privat-, Berufs-\u0026nbsp;\u0026amp; Verkehrsrechtsschutz"
+            },
+            {
+              "href": "/haus-haftung-recht/rechtsschutzversicherung/familienrechtsschutz.html",
+              "label": "Familienrechtsschutz"
+            },
+            {
+              "href": "/haus-haftung-recht/rechtsschutzversicherung/privatrechtsschutz.html",
+              "label": "Privatrechtsschutz"
+            },
+            {
+              "href": "/haus-haftung-recht/rechtsschutzversicherung.html",
+              "label": "\u0026Uuml;bersicht Rechts\u0026shy;schutz\u0026shy;versicherung",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/haus-haftung-recht/bauen.html",
+          "label": "Bauen",
+          "icon": "/content/dam/hukde/icons/navi/bauen.svg",
+          "items": [
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/bauherrenhaftpflicht.html",
+              "label": "Bauherren\u0026shy;haftpflicht"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/feuer-rohbauversicherung.html",
+              "label": "Feuer-Rohbau\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/bausparen.html",
+              "label": "Bau\u0026shy;sparen"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/wohn-riester.html",
+              "label": "Wohn-Riester"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/baufinanzierung.html",
+              "label": "Bau\u0026shy;finanzierung"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/bauleistungsversicherung.html",
+              "label": "Bauleistungs\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/bauen.html",
+              "label": "\u0026Uuml;bersicht Bauen",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/haus-haftung-recht/tierversicherung.html",
+          "label": "Tier\u0026shy;versicherung",
+          "icon": "/content/dam/hukde/icons/navi/tier.svg",
+          "items": [
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/tierhalterhaftpflichtversicherung.html",
+              "label": "Tierhalter\u0026shy;haftpflicht"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/hundehaftpflicht.html",
+              "label": "Hunde\u0026shy;haftpflicht"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/pferdehaftpflicht.html",
+              "label": "Pferde\u0026shy;haftpflicht"
+            },
+            {
+              "href": "/haus-haftung-recht/tierversicherung/katzenversicherung.html",
+              "label": "Katzen\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/tierhalterhaftpflichtversicherung/tierkrankenversicherung.html",
+              "label": "Tierkranken\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/tierversicherung/pferde-op-versicherung.html",
+              "label": "Pferde-OP-Versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/tierversicherung.html",
+              "label": "\u0026Uuml;bersicht Tier\u0026shy;versicherung",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/haus-haftung-recht/sport-freizeit.html",
+          "label": "Sport\u0026nbsp;\u0026amp; Freizeit",
+          "icon": "/content/dam/hukde/icons/navi/freizeit.svg",
+          "items": [
+            {
+              "href": "/haus-haftung-recht/sport-freizeit/e-bike-versicherung.html",
+              "label": "E-Bike-Versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/sport-freizeit/fahrradversicherung.html",
+              "label": "Fahrrad\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haus-wohnung/fahrradschutzbrief.html",
+              "label": "Fahrradschutzbrief"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/jagdhaftpflichtversicherung.html",
+              "label": "Jagd\u0026shy;haftpflicht\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/haftpflichtversicherung/wassersportversicherung.html",
+              "label": "Wassersport\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/sport-freizeit/reiseruecktrittsversicherung.html",
+              "label": "Reiser\u0026uuml;cktritts\u0026shy;versicherung"
+            },
+            {
+              "href": "/haus-haftung-recht/sport-freizeit.html",
+              "label": "\u0026Uuml;bersicht Sport\u0026nbsp;\u0026amp; Freizeit",
+              "hideOnDesktop": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "href": "/gesundheit-vorsorge-vermoegen.html",
+      "label": "Gesundheit, Vorsorge \u0026 Vermögen",
+      "items": [
+        {
+          "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung.html",
+          "label": "Kranken\u0026shy;versicherung",
+          "icon": "/content/dam/hukde/icons/navi/kranken.svg",
+          "items": [
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenvollversicherung.html",
+              "label": "Kranken\u0026shy;voll\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/private-krankenversicherung-beamte.html",
+              "label": "Private Kranken\u0026shy;versicherung für Beamte"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/auslandskrankenversicherung.html",
+              "label": "Auslandskranken\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung.html",
+              "label": "\u0026Uuml;bersicht Private Kranken\u0026shy;versicherung",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung.html",
+          "label": "Kranken\u0026shy;zusatz\u0026shy;versicherung",
+          "icon": "/content/dam/hukde/icons/navi/krankenzusatz.svg",
+          "items": [
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung/zahnzusatzversicherung.html",
+              "label": "Zahnzusatz\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung/stationaere-zusatzversicherung.html",
+              "label": "Krankenhauszusatz\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung/krankentagegeld.html",
+              "label": "Krankentagegeld\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung/ambulante-zusatzversicherung.html",
+              "label": "Ambulante Zusatz\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung/krankenhaustagegeld.html",
+              "label": "Krankenhaustagegeld"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung/kompakter-zusatzschutz.html",
+              "label": "Erg\u0026auml;nzungsschutz"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung/zusatzversicherung-kinder.html",
+              "label": "Zusatz\u0026shy;versicherung f\u0026uuml;r Kinder\u0026nbsp;\u0026amp; Jugendliche"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/barmer-zusatzversicherung.html",
+              "label": "BARMER Zusatz\u0026shy;versicherungen"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/krankenversicherung/krankenzusatzversicherung.html",
+              "label": "\u0026Uuml;bersicht Kranken\u0026shy;zusatz\u0026shy;versicherungen",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/gesundheit-vorsorge-vermoegen/altersvorsorge.html",
+          "label": "Altersvorsorge",
+          "icon": "/content/dam/hukde/icons/navi/leben.svg",
+          "items": [
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/ratgeber/richtig-vorsorgen/altersvorsorgedepot.html",
+              "label": "Reform der privaten Altersvorsorge"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/altersvorsorge/privatrente.html",
+              "label": "Premium Rente"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/altersvorsorge/ruerup-rente.html",
+              "label": "Rürup Rente"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/altersvorsorge/riester-rente.html",
+              "label": "Riester Rente"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/altersvorsorge/direktversicherung.html",
+              "label": "Direkt\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/altersvorsorge/sofortrente.html",
+              "label": "Sofortrente"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/finanzen/parkdepot.html",
+              "label": "Park Depot"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/altersvorsorge.html",
+              "label": "\u0026Uuml;bersicht Altersvorsorge",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung.html",
+          "label": "Existenzsicherung",
+          "icon": "/content/dam/hukde/icons/navi/existenzsicherung.svg",
+          "items": [
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung/berufsunfaehigkeitsversicherung.html",
+              "label": "Berufs\u0026shy;unfähigkeits\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung/existenzschutzversicherung.html",
+              "label": "Existenzschutz\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung/dienstunfaehigkeitsversicherung.html",
+              "label": "Dienst\u0026shy;unfähigkeits\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung/risikolebensversicherung.html",
+              "label": "Risiko\u0026shy;lebens\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung/sterbegeldversicherung.html",
+              "label": "Sterbegeld\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung.html",
+              "label": "\u0026Uuml;bersicht Existenzsicherung",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/gesundheit-vorsorge-vermoegen/pflegeversicherung.html",
+          "label": "Pflege\u0026shy;versicherung",
+          "icon": "/content/dam/hukde/icons/navi/pflege.svg",
+          "items": [
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/pflegeversicherung/pflegezusatzversicherung.html",
+              "label": "Pflege-Bahr"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/pflegeversicherung/pflegetagegeldversicherung.html",
+              "label": "Pflegemonatsgeld-Versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/pflegeversicherung/pflege-assistance.html",
+              "label": "Pflege-Assistance-Leistungen"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/pflegeversicherung.html",
+              "label": "\u0026Uuml;bersicht Pflege\u0026shy;versicherungen",
+              "hideOnDesktop": true
+            }
+          ]
+        },
+        {
+          "href": "/gesundheit-vorsorge-vermoegen/unfallversicherung.html",
+          "label": "Unfall\u0026shy;versicherungen",
+          "icon": "/content/dam/hukde/icons/navi/unfall.svg",
+          "items": [
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/existenzsicherung/unfallversicherung.html",
+              "label": "Private Unfall\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/unfallversicherung/kinderunfallversicherung.html",
+              "label": "Kinder\u0026shy;unfall\u0026shy;versicherung"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/unfallversicherung/unfallversicherung-rentner.html",
+              "label": "Unfall\u0026shy;versicherung für Rentner"
+            },
+            {
+              "href": "/gesundheit-vorsorge-vermoegen/unfallversicherung.html",
+              "label": "\u0026Uuml;bersicht Unfall\u0026shy;versicherungen",
+              "hideOnDesktop": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
