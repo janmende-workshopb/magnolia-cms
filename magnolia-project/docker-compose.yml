@@ -49,6 +49,7 @@ services:
       - ./light-modules/workshop:/magnolia/light-modules/workshop
       - ./deploy/lib:/opt/magnolia-lib:ro
       - ../docker/ROOT.xml:/usr/local/tomcat/conf/Catalina/localhost/ROOT.xml:ro
+      - ../docker/setenv.sh:/usr/local/tomcat/bin/setenv.sh:ro
 
   public:
     image: magnolia-workshop:dev
@@ -70,6 +71,7 @@ services:
       - ./light-modules/workshop:/magnolia/light-modules/workshop
       - ./deploy/lib:/opt/magnolia-lib:ro
       - ../docker/ROOT.xml:/usr/local/tomcat/conf/Catalina/localhost/ROOT.xml:ro
+      - ../docker/setenv.sh:/usr/local/tomcat/bin/setenv.sh:ro
 
 volumes:
   pgdata:
